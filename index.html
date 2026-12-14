@@ -1,0 +1,2154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NARVAIZA — Máxima Instancia | Ingeniería Jurídica Venezolana</title>
+<meta name="description" content="NARVAIZA — Máxima Instancia. Ingeniería jurídica venezolana creadora de Dosimetría Penal VE, software Android 100% offline para juzgados, fiscalías, defensorías y escritorios jurídicos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* === TOKENS DE DISEÑO EDITORIAL ARQUITECTÓNICO === */
+  :root {
+    --alabaster: #F7F5F0;
+    --white: #FFFFFF;
+    --obsidian: #090D16;
+    --obsidian-elev: #111827;
+    --obsidian-card: rgba(17, 24, 39, 0.78);
+    --obsidian-line: rgba(255, 255, 255, 0.10);
+    --ink: #0F172A;
+    --slate: #1E293B;
+    --charcoal: #475569;
+    --line: #E4DFD4;
+    --gold: #C69736;
+    --gold-bright: #D4AF37;
+    --gold-soft: rgba(198, 151, 54, 0.12);
+    --emerald: #10B981;
+    --font-serif: "Fraunces", Georgia, serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    --radius-xl: 26px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+    --shadow-soft: 0 14px 36px rgba(15, 23, 42, 0.06);
+    --shadow-elev: 0 26px 60px rgba(15, 23, 42, 0.12);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--alabaster);
+    color: var(--ink);
+    line-height: 1.62;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  .serif { font-family: var(--font-serif); }
+  .mono { font-family: var(--font-mono); }
+
+  /* === 1. BARRA DE NAVEGACIÓN FIJA (GLASSMORPHISM CLARO) === */
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(247, 245, 240, 0.84);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    transition: box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+
+  .navbar.scrolled {
+    background: rgba(247, 245, 240, 0.94);
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+  }
+
+  .nav-inner {
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .brand-lockup svg {
+    width: 32px;
+    height: 40px;
+    color: var(--ink);
+  }
+
+  .brand-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 3.4px;
+    line-height: 1.05;
+  }
+
+  .brand-sub {
+    font-size: 0.56rem;
+    font-weight: 800;
+    letter-spacing: 2.8px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    font-size: 1.15rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mobile-drawer {
+    max-height: 0;
+    overflow: hidden;
+    background: var(--white);
+    border-bottom: 1px solid transparent;
+    transition: max-height 0.32s ease, border-color 0.25s ease;
+  }
+
+  .mobile-drawer.open {
+    max-height: 340px;
+    border-bottom-color: var(--line);
+  }
+
+  .mobile-drawer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 22px 20px;
+  }
+
+  .mobile-drawer a {
+    padding: 12px 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  }
+
+  .mobile-drawer a:last-child { border-bottom: none; }
+
+  /* === BOTONES CON MICROINTERACCIONES === */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.18s ease, box-shadow 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    text-align: center;
+  }
+
+  .btn:active { transform: scale(0.97); }
+
+  .btn-ink {
+    background: var(--obsidian);
+    color: var(--white);
+    box-shadow: 0 12px 28px rgba(9, 13, 22, 0.22);
+  }
+
+  .btn-ink:hover {
+    background: #172033;
+    transform: translateY(-2px);
+    box-shadow: 0 18px 36px rgba(9, 13, 22, 0.28);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: var(--obsidian);
+    box-shadow: 0 12px 30px rgba(198, 151, 54, 0.30);
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 18px 38px rgba(212, 175, 55, 0.42);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid #CBD5E1;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink);
+    background: rgba(15, 23, 42, 0.04);
+    transform: translateY(-2px);
+  }
+
+  .btn-outline-dark {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-outline-dark:hover {
+    border-color: var(--gold-bright);
+    background: rgba(255, 255, 255, 0.10);
+    transform: translateY(-2px);
+  }
+
+  .btn-wa {
+    background: #25D366;
+    color: #052E16;
+    box-shadow: 0 10px 24px rgba(37, 211, 102, 0.24);
+  }
+
+  .btn-wa:hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+  }
+
+  .btn-sm { padding: 10px 18px; font-size: 0.82rem; border-radius: 10px; }
+
+  /* === 2. HERO EDITORIAL (ALABASTRO + CUADRÍCULA + ORBE DORADO) === */
+  .hero {
+    position: relative;
+    padding: 132px 0 92px;
+    background: var(--alabaster);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(15, 23, 42, 0.038) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.038) 1px, transparent 1px);
+    background-size: 52px 52px;
+    mask-image: radial-gradient(circle at 68% 42%, black 22%, transparent 82%);
+    -webkit-mask-image: radial-gradient(circle at 68% 42%, black 22%, transparent 82%);
+    pointer-events: none;
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, rgba(212, 175, 55, 0) 70%);
+    top: -110px;
+    right: -90px;
+    pointer-events: none;
+    animation: orbFloat 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes orbFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-28px, 24px) scale(1.08); }
+  }
+
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  .eyebrow .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.7);
+  }
+
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    margin-bottom: 22px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .hero-lead {
+    font-size: 1.03rem;
+    color: var(--charcoal);
+    max-width: 540px;
+    margin-bottom: 30px;
+    line-height: 1.72;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+
+  /* === TELÉFONO FLOTANTE ANIMADO CON MUESTRA INTERACTIVA DE LA CALCULADORA === */
+  .phone-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 12px;
+    perspective: 1100px;
+  }
+
+  .phone-aura {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 72%);
+    filter: blur(28px);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .phone-frame {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 348px;
+    background: #070B14;
+    border-radius: 38px;
+    padding: 11px;
+    border: 2px solid rgba(212, 175, 55, 0.42);
+    box-shadow: 0 32px 70px rgba(9, 13, 22, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    animation: floatPhone 6.5s ease-in-out infinite;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .phone-frame:hover {
+    animation-play-state: paused;
+    transform: translateY(-6px) rotateY(-2deg) rotateX(2deg);
+    box-shadow: 0 40px 84px rgba(9, 13, 22, 0.42), 0 0 0 1px rgba(212, 175, 55, 0.55);
+  }
+
+  @keyframes floatPhone {
+    0%, 100% { transform: translateY(0px) rotate(-0.6deg); }
+    50% { transform: translateY(-12px) rotate(0.6deg); }
+  }
+
+  .phone-screen {
+    background: radial-gradient(circle at 18% 12%, #132A4A 0%, #071022 58%, #040914 100%);
+    border-radius: 28px;
+    padding: 12px 13px 15px;
+    color: #F8FAFC;
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+  }
+
+  .phone-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    color: #94A3B8;
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+
+  .phone-notch {
+    width: 64px;
+    height: 14px;
+    border-radius: 999px;
+    background: #02050B;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .app-mini-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 9px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  }
+
+  .app-mini-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    color: #F8FAFC;
+  }
+
+  .app-mini-title span { color: #38BDF8; }
+
+  .app-mini-badge {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.16);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    color: #FACC15;
+  }
+
+  .phone-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: rgba(7, 13, 26, 0.85);
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    margin-bottom: 11px;
+  }
+
+  .phone-tab {
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    font-family: var(--font-sans);
+    font-size: 0.67rem;
+    font-weight: 700;
+    padding: 7px 4px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .phone-tab.active {
+    background: #38BDF8;
+    color: #050811;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.35);
+  }
+
+  .phone-panel {
+    display: none;
+    animation: fadeUp 0.25s ease;
+  }
+
+  .phone-panel.active { display: block; }
+
+  .app-card {
+    background: rgba(20, 34, 62, 0.65);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 12px;
+    padding: 10px 11px;
+    margin-bottom: 9px;
+  }
+
+  .app-card-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.57rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2DD4BF;
+    margin-bottom: 5px;
+    display: block;
+  }
+
+  .app-offense {
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #F8FAFC;
+    line-height: 1.25;
+  }
+
+  .app-offense-sub {
+    font-size: 0.65rem;
+    color: #CBD5E1;
+    margin-top: 2px;
+  }
+
+  .app-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  .app-toggle-pill {
+    padding: 5px 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    background: rgba(7, 13, 26, 0.72);
+    color: #CBD5E1;
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .app-toggle-pill.active {
+    background: rgba(251, 191, 36, 0.16);
+    border-color: #FBBF24;
+    color: #FDE047;
+  }
+
+  .app-result-box {
+    background: linear-gradient(145deg, rgba(16, 30, 58, 0.92), rgba(7, 16, 34, 0.95));
+    border: 1.5px solid #38BDF8;
+    border-radius: 13px;
+    padding: 12px 10px;
+    text-align: center;
+    margin-bottom: 9px;
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.18);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .app-result-box.pulse {
+    transform: scale(1.02);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.42);
+  }
+
+  .app-res-top {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    color: #2DD4BF;
+  }
+
+  .app-res-val {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: #FFFFFF;
+    margin: 4px 0 2px;
+  }
+
+  .app-res-note {
+    font-size: 0.62rem;
+    color: #FBBF24;
+    font-weight: 700;
+  }
+
+  .app-cta-mini {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 9px;
+    border: 1px solid rgba(45, 212, 191, 0.45);
+    background: rgba(45, 212, 191, 0.14);
+    color: #5EEAD4;
+    font-family: var(--font-sans);
+    font-size: 0.68rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .app-cta-mini:hover { background: rgba(45, 212, 191, 0.24); }
+
+  .app-crime-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .app-cpill {
+    font-size: 0.63rem;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: rgba(45, 212, 191, 0.14);
+    border: 1px solid #2DD4BF;
+    color: #5EEAD4;
+  }
+
+  .app-cpill.add {
+    background: transparent;
+    border: 1px dashed #38BDF8;
+    color: #38BDF8;
+  }
+
+  .app-badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .app-mini-chip {
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+    background: rgba(56, 189, 248, 0.14);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #BAE6FD;
+  }
+
+  .app-date-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .app-date-box {
+    background: rgba(7, 13, 26, 0.8);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    border-radius: 8px;
+    padding: 6px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #F8FAFC;
+  }
+
+  .app-date-box span {
+    display: block;
+    font-size: 0.54rem;
+    color: #94A3B8;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .app-stats-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .app-stat-tile {
+    background: rgba(7, 13, 26, 0.8);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 8px;
+    padding: 6px 4px;
+    text-align: center;
+  }
+
+  .app-stat-tile span {
+    display: block;
+    font-size: 0.52rem;
+    color: #94A3B8;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .app-stat-tile b {
+    display: block;
+    font-size: 0.66rem;
+    color: #2DD4BF;
+    margin-top: 2px;
+  }
+
+  .app-stat-tile.gold b { color: #FBBF24; }
+
+  .app-doc-box {
+    background: rgba(7, 13, 26, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-left: 3px solid #38BDF8;
+    border-radius: 8px;
+    padding: 8px 9px;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 0.66rem;
+    line-height: 1.48;
+    color: #E2E8F0;
+    margin-bottom: 8px;
+  }
+
+  .app-doc-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  .app-doc-btn {
+    padding: 7px 6px;
+    border-radius: 8px;
+    border: none;
+    font-family: var(--font-sans);
+    font-size: 0.64rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .app-doc-btn.copy { background: #34D399; color: #042F2E; }
+  .app-doc-btn.share { background: rgba(56, 189, 248, 0.16); border: 1px solid #38BDF8; color: #38BDF8; }
+
+  /* Micro-insignias flotantes alrededor del teléfono */
+  .float-badge {
+    position: absolute;
+    z-index: 4;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(198, 151, 54, 0.42);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--ink);
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+    white-space: nowrap;
+  }
+
+  .float-badge.fb-top {
+    top: 22px;
+    right: -4px;
+    animation: bobBadgeA 5.2s ease-in-out infinite;
+  }
+
+  .float-badge.fb-bot {
+    bottom: 26px;
+    left: -6px;
+    animation: bobBadgeB 6.1s ease-in-out infinite;
+  }
+
+  @keyframes bobBadgeA {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-9px); }
+  }
+
+  @keyframes bobBadgeB {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(9px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === 3. MARQUESINA ANIMADA EN OBSIDIANA === */
+  .marquee-band {
+    background: var(--obsidian);
+    color: var(--white);
+    padding: 30px 0;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
+  .marquee-caption {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: 16px;
+  }
+
+  .marquee-shell {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 12px;
+    animation: marqueeRun 44s linear infinite;
+  }
+
+  .marquee-shell:hover .marquee-track { animation-play-state: paused; }
+
+  @keyframes marqueeRun {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .law-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--obsidian-line);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #E2E8F0;
+    white-space: nowrap;
+  }
+
+  .law-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold-bright);
+  }
+
+  /* === SECCIONES GENERALES === */
+  .section-alabaster {
+    background: var(--alabaster);
+    padding: 96px 0;
+  }
+
+  .section-obsidian {
+    position: relative;
+    background: var(--obsidian);
+    color: var(--white);
+    padding: 96px 0;
+    overflow: hidden;
+  }
+
+  .sec-head {
+    max-width: 720px;
+    margin: 0 auto 54px;
+    text-align: center;
+  }
+
+  .sec-head h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+    font-weight: 600;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+  }
+
+  .sec-head h2 em {
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  .section-obsidian .sec-head h2 em { color: var(--gold-bright); }
+  .sec-head p { font-size: 0.98rem; color: var(--charcoal); }
+  .section-obsidian .sec-head p { color: #94A3B8; }
+
+  /* === 4. LA MARCA — DISEÑO EDITORIAL ASIMÉTRICO === */
+  .brand-asymmetric {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  .pillar-featured {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .pillar-featured:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-elev);
+  }
+
+  .pillar-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .pillar-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    flex: 1;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .pillar-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+    box-shadow: var(--shadow-elev);
+  }
+
+  .pillar-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1.6px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .pillar-featured h3 {
+    font-family: var(--font-serif);
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 14px;
+  }
+
+  .pillar-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-bottom: 10px;
+  }
+
+  .pillar-featured p, .pillar-card p {
+    font-size: 0.93rem;
+    color: var(--charcoal);
+    line-height: 1.68;
+  }
+
+  .pillar-quote {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.02rem;
+    color: var(--slate);
+  }
+
+  /* === 5. BENTO GRID FORENSE (OBSIDIANA) === */
+  .obsidian-glow {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+    top: -160px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .bento-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 18px;
+  }
+
+  .bento-card {
+    background: var(--obsidian-card);
+    border: 1px solid var(--obsidian-line);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .bento-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.55);
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
+  }
+
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-4 { grid-column: span 4; }
+  .span-6 { grid-column: span 6; }
+
+  .bento-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.30);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+
+  .bento-tag {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  .bento-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.24;
+  }
+
+  .bento-card p {
+    font-size: 0.9rem;
+    color: #CBD5E1;
+    line-height: 1.62;
+  }
+
+  /* === 6. EDICIONES: GRATUITA VS. LICENCIA PRO === */
+  .plans-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    align-items: stretch;
+  }
+
+  .plan-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-xl);
+    padding: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.25s ease;
+  }
+
+  .plan-card:hover { transform: translateY(-4px); }
+
+  .plan-card.pro {
+    background: var(--obsidian);
+    color: var(--white);
+    border: 1.5px solid var(--gold-bright);
+    box-shadow: 0 26px 64px rgba(9, 13, 22, 0.24);
+  }
+
+  .pro-badge {
+    position: absolute;
+    top: -14px;
+    right: 28px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: var(--obsidian);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 999px;
+  }
+
+  .plan-head {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .plan-card.pro .plan-head { border-bottom-color: var(--obsidian-line); }
+
+  .plan-head h3 {
+    font-family: var(--font-serif);
+    font-size: 1.55rem;
+    font-weight: 600;
+  }
+
+  .plan-head p {
+    font-size: 0.88rem;
+    color: var(--charcoal);
+    margin-top: 4px;
+  }
+
+  .plan-card.pro .plan-head p { color: #94A3B8; }
+
+  .plan-price {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1;
+    margin: 16px 0 8px;
+  }
+
+  .plan-card.pro .plan-price { color: var(--gold-bright); }
+
+  .plan-period {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+
+  .plan-card.pro .plan-period { color: #94A3B8; }
+
+  .billing-toggle {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--obsidian-line);
+    border-radius: 10px;
+    padding: 4px;
+    margin-top: 12px;
+    width: 100%;
+  }
+
+  .billing-toggle button {
+    position: relative;
+    border: none;
+    background: transparent;
+    color: #94A3B8;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 9px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .billing-toggle button.active {
+    background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+    color: var(--obsidian);
+  }
+
+  .best-value-tag {
+    font-family: var(--font-mono);
+    font-size: 0.52rem;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.18);
+    color: var(--gold-bright);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+  }
+
+  .billing-toggle button.active .best-value-tag {
+    background: rgba(9, 13, 22, 0.16);
+    color: var(--obsidian);
+    border-color: rgba(9, 13, 22, 0.28);
+  }
+
+  .plan-savings-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--gold-bright);
+    margin-top: 6px;
+    min-height: 20px;
+  }
+
+  .plan-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+  }
+
+  .plan-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .chk {
+    color: var(--emerald);
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .plan-card.pro .chk { color: var(--gold-bright); }
+
+  .payment-strip {
+    margin-top: 32px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .payment-strip strong {
+    font-size: 0.85rem;
+    color: var(--ink);
+  }
+
+  .pay-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pay-pill {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--alabaster);
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+
+  /* === 7. DESCARGA Y ACTIVACIÓN EN 3 PASOS === */
+  .steps-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .step-card {
+    background: var(--obsidian-card);
+    border: 1px solid var(--obsidian-line);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .step-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(212, 175, 55, 0.5);
+  }
+
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--gold-bright);
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .step-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.24rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .step-card p {
+    font-size: 0.88rem;
+    color: #94A3B8;
+    line-height: 1.62;
+  }
+
+  .dl-actions {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  /* === 8. FOOTER SOBRIO === */
+  footer {
+    background: var(--alabaster);
+    border-top: 1px solid var(--line);
+    padding: 58px 0 46px;
+    text-align: center;
+  }
+
+  .footer-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .footer-lockup svg {
+    width: 40px;
+    height: 50px;
+    color: var(--ink);
+  }
+
+  .footer-lockup-txt { text-align: left; line-height: 1; }
+  .footer-lockup-txt .f-main { font-size: 1.24rem; font-weight: 800; letter-spacing: 4px; color: var(--ink); }
+  .footer-lockup-txt .f-sub { font-size: 0.54rem; font-weight: 800; letter-spacing: 3px; color: var(--gold); margin-top: 5px; }
+
+  .footer-credit {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+
+  .footer-legal {
+    max-width: 700px;
+    margin: 0 auto 18px;
+    font-size: 0.77rem;
+    color: var(--charcoal);
+    line-height: 1.65;
+  }
+
+  .footer-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink);
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .footer-wa:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  /* === MODAL DE DESCARGA === */
+  .modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 13, 22, 0.78);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 2000;
+  }
+
+  .modal-bg.open { display: flex; }
+
+  .modal-card {
+    background: var(--white);
+    color: var(--ink);
+    border: 1.5px solid var(--gold);
+    border-radius: 20px;
+    max-width: 440px;
+    width: 100%;
+    padding: 26px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    animation: fadeUp 0.24s ease;
+  }
+
+  .modal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--alabaster);
+    color: var(--ink);
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  /* === ANIMACIÓN DE REVELACIÓN AL SCROLL === */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* === RESPONSIVE === */
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+    .brand-asymmetric { grid-template-columns: 1fr; }
+    .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+    .plans-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 780px) {
+    .nav-links, .nav-cta-desk { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .hero { padding: 112px 0 68px; }
+    .section-alabaster, .section-obsidian { padding: 70px 0; }
+    .pillar-featured, .plan-card { padding: 28px 22px; }
+    .float-badge.fb-top { top: 4px; right: 4px; font-size: 0.66rem; padding: 6px 11px; }
+    .float-badge.fb-bot { bottom: 4px; left: 4px; font-size: 0.66rem; padding: 6px 11px; }
+  }
+
+  @media (max-width: 480px) {
+    .hero-ctas .btn, .dl-actions .btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. BARRA DE NAVEGACIÓN FIJA -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#inicio" class="brand-lockup" aria-label="NARVAIZA Máxima Instancia">
+      <svg viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="shaftClipNav"><polygon points="20,66 100,66 100,83 20,127"/></clipPath></defs>
+        <path d="M38 22V10H82V22" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M26 35V22H94V35" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M26 35H94C104 35 112 43 112 52C112 61 104 68 95 68C87 68 82 62 82 55V48H38V55C38 62 33 68 25 68C16 68 8 61 8 52C8 43 16 35 26 35Z" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M24 68H96" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+        <g clip-path="url(#shaftClipNav)">
+          <line x1="28" y1="68" x2="28" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="44" y1="68" x2="44" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="60" y1="68" x2="60" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="76" y1="68" x2="76" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="92" y1="68" x2="92" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="28" y1="81" x2="92" y2="81" stroke="currentColor" stroke-width="6.5"/>
+        </g>
+        <line x1="24" y1="125" x2="96" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <line x1="24" y1="135" x2="96" y2="95" stroke="#D4AF37" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="24,147 96,107 96,99 24,139" fill="currentColor"/>
+      </svg>
+      <div>
+        <div class="brand-title">NARVAIZA</div>
+        <div class="brand-sub">MÁXIMA INSTANCIA</div>
+      </div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#la-marca">La Marca</a></li>
+      <li><a href="#producto">Dosimetría Penal VE</a></li>
+      <li><a href="#ediciones">Ediciones</a></li>
+      <li><a href="#descarga">Descarga</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button type="button" class="btn btn-ink btn-sm nav-cta-desk" onclick="descargarAPK()">Descargar APK</button>
+      <button type="button" class="menu-toggle" onclick="toggleDrawer()" aria-label="Abrir menú">☰</button>
+    </div>
+  </div>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <div class="mobile-drawer-inner">
+      <a href="#la-marca" onclick="toggleDrawer()">La Marca</a>
+      <a href="#producto" onclick="toggleDrawer()">Dosimetría Penal VE</a>
+      <a href="#ediciones" onclick="toggleDrawer()">Ediciones</a>
+      <a href="#descarga" onclick="toggleDrawer()">Descarga</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 2. HERO EDITORIAL -->
+<header id="inicio" class="hero">
+  <div class="hero-orb" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="reveal visible">
+      <div class="eyebrow"><span class="dot"></span> NARVAIZA • MÁXIMA INSTANCIA — INGENIERÍA JURÍDICA VENEZOLANA</div>
+      <h1>Precisión jurídica diseñada para el <em>ejercicio penal</em> diario.</h1>
+      <p class="hero-lead">
+        <strong>Narvaiza — Máxima Instancia</strong> desarrolla tecnología legal autónoma para el foro venezolano. Presentamos <strong>Dosimetría Penal VE</strong>, nuestra aplicación insignia para el trabajo cotidiano en juzgados, fiscalías, defensorías y escritorios jurídicos.
+      </p>
+      <div class="hero-ctas">
+        <button type="button" class="btn btn-ink" onclick="descargarAPK()">⬇️ Descargar Versión Gratuita</button>
+        <a href="#ediciones" class="btn btn-outline">Adquirir Licencia PRO</a>
+      </div>
+      <div class="hero-meta">
+        <span id="lblHeroVer">v2.0 Android</span>
+        <span>•</span>
+        <span>Operación 100% Offline</span>
+        <span>•</span>
+        <span>Pago Móvil • Transferencia • Binance Pay</span>
+      </div>
+    </div>
+
+    <!-- Teléfono Flotante y Animado con Muestra Interactiva de la Calculadora -->
+    <div class="phone-stage reveal visible">
+      <div class="phone-aura" aria-hidden="true"></div>
+      <div class="float-badge fb-top">⚡ 100% Offline en Juzgado</div>
+      <div class="float-badge fb-bot">⚖️ 15 Leyes • 358 Delitos</div>
+
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-status">
+            <span>9:41</span>
+            <div class="phone-notch" aria-hidden="true"></div>
+            <span>5G • 100%</span>
+          </div>
+
+          <div class="app-mini-head">
+            <div class="app-mini-title">DOSIMETRÍA PENAL <span>VE</span></div>
+            <span class="app-mini-badge">👑 PRO</span>
+          </div>
+
+          <div class="phone-tabs" role="tablist">
+            <button type="button" class="phone-tab active" onclick="selectPhoneTab(0, this)">Individual</button>
+            <button type="button" class="phone-tab" onclick="selectPhoneTab(1, this)">Concurso</button>
+            <button type="button" class="phone-tab" onclick="selectPhoneTab(2, this)">Abono y Acta</button>
+          </div>
+
+          <!-- TAB 1: INDIVIDUAL -->
+          <div class="phone-panel active" id="phone-tab-0">
+            <div class="app-card">
+              <span class="app-card-lbl">Delito Seleccionado</span>
+              <div class="app-offense">Violencia Sexual Agravada</div>
+              <div class="app-offense-sub">LOSDMVLV • Pena de Prisión</div>
+              <div class="app-toggles">
+                <button type="button" class="app-toggle-pill active" id="tglAgrav" onclick="toggleSimCond('agrav')">✓ Agravantes específicas</button>
+                <button type="button" class="app-toggle-pill" id="tglCont" onclick="toggleSimCond('cont')">Delito continuado</button>
+                <button type="button" class="app-toggle-pill" id="tglAdm" onclick="toggleSimCond('adm')">Admisión de hechos</button>
+              </div>
+            </div>
+
+            <div class="app-result-box" id="simResultBox">
+              <div class="app-res-top">Pena Definitiva</div>
+              <div class="app-res-val" id="simResVal">20 años de Prisión</div>
+              <div class="app-res-note" id="simResNote">Con agravantes específicas activas</div>
+            </div>
+
+            <button type="button" class="app-cta-mini" onclick="selectPhoneTab(2, document.querySelectorAll('.phone-tab')[2])">⚖️ Generar Motivación Forense</button>
+          </div>
+
+          <!-- TAB 2: CONCURSO -->
+          <div class="phone-panel" id="phone-tab-1">
+            <div class="app-card">
+              <span class="app-card-lbl">Delitos en la Causa</span>
+              <div class="app-crime-pills">
+                <span class="app-cpill">#1 Homicidio Intencional</span>
+                <span class="app-cpill">#2 Porte Ilícito de Arma</span>
+                <span class="app-cpill add">+ Añadir Delito</span>
+              </div>
+              <div class="app-badge-row">
+                <span class="app-mini-chip">Causa acumulada</span>
+                <span class="app-mini-chip">Especie unificada</span>
+              </div>
+            </div>
+
+            <div class="app-result-box">
+              <div class="app-res-top">Pena Definitiva</div>
+              <div class="app-res-val">17 años de Presidio</div>
+              <div class="app-res-note">Resultado listo para incorporar al expediente</div>
+            </div>
+
+            <button type="button" class="app-cta-mini" onclick="selectPhoneTab(2, document.querySelectorAll('.phone-tab')[2])">📄 Ver Cómputo y Acta Forense</button>
+          </div>
+
+          <!-- TAB 3: ABONO Y ACTA -->
+          <div class="phone-panel" id="phone-tab-2">
+            <div class="app-date-grid">
+              <div class="app-date-box">
+                <div><span>Detención</span>14/03/2025</div>
+                <span style="color:#FBBF24;">📅</span>
+              </div>
+              <div class="app-date-box">
+                <div><span>Cómputo</span>13/12/2026</div>
+                <span style="color:#FBBF24;">📅</span>
+              </div>
+            </div>
+
+            <div class="app-stats-3">
+              <div class="app-stat-tile"><span>Abonado</span><b>1a, 9m</b></div>
+              <div class="app-stat-tile"><span>Restante</span><b>15a, 3m</b></div>
+              <div class="app-stat-tile gold"><span>Finaliza</span><b>14/03/2042</b></div>
+            </div>
+
+            <div class="app-doc-box">
+              «MOTIVACIÓN FORENSE LISTA PARA DESPACHO: Determinada la sanción definitiva y abonado el tiempo de privación preventiva efectiva, queda fijada la fecha provisional de culminación...»
+            </div>
+
+            <div class="app-doc-actions">
+              <button type="button" class="app-doc-btn copy" onclick="descargarAPK()">📋 Copiar</button>
+              <button type="button" class="app-doc-btn share" onclick="descargarAPK()">📲 WhatsApp / Correo</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 3. MARQUESINA ANIMADA EN OBSIDIANA -->
+<section class="marquee-band" aria-label="Leyes venezolanas integradas">
+  <div class="container">
+    <div class="marquee-caption">15 cuerpos normativos venezolanos integrados en Dosimetría Penal VE</div>
+  </div>
+  <div class="marquee-shell">
+    <div class="marquee-track">
+      <span class="law-pill">Código Penal</span>
+      <span class="law-pill">LOSDMVLV</span>
+      <span class="law-pill">Ley Orgánica de Drogas</span>
+      <span class="law-pill">LOCDOFT</span>
+      <span class="law-pill">Ley contra la Corrupción</span>
+      <span class="law-pill">Ley de Desarme</span>
+      <span class="law-pill">Hurto y Robo de Vehículos</span>
+      <span class="law-pill">Ley Orgánica de Minas 2026</span>
+      <span class="law-pill">Ley contra la Tortura</span>
+      <span class="law-pill">Delitos Informáticos</span>
+      <span class="law-pill">Ley Penal del Ambiente</span>
+      <span class="law-pill">LOPNNA Sanciones Penales</span>
+      <span class="law-pill">Ley de Contrabando</span>
+      <span class="law-pill">COPP</span>
+      <!-- Duplicado para ciclo continuo -->
+      <span class="law-pill">Código Penal</span>
+      <span class="law-pill">LOSDMVLV</span>
+      <span class="law-pill">Ley Orgánica de Drogas</span>
+      <span class="law-pill">LOCDOFT</span>
+      <span class="law-pill">Ley contra la Corrupción</span>
+      <span class="law-pill">Ley de Desarme</span>
+      <span class="law-pill">Hurto y Robo de Vehículos</span>
+      <span class="law-pill">Ley Orgánica de Minas 2026</span>
+      <span class="law-pill">Ley contra la Tortura</span>
+      <span class="law-pill">Delitos Informáticos</span>
+      <span class="law-pill">Ley Penal del Ambiente</span>
+      <span class="law-pill">LOPNNA Sanciones Penales</span>
+      <span class="law-pill">Ley de Contrabando</span>
+      <span class="law-pill">COPP</span>
+    </div>
+  </div>
+</section>
+
+<!-- 4. LA MARCA — NARVAIZA MÁXIMA INSTANCIA -->
+<section id="la-marca" class="section-alabaster">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">La Marca</div>
+      <h2>Narvaiza — <em>Máxima Instancia</em></h2>
+      <p>Construimos herramientas de ingeniería jurídica sobrias, confiables y adaptadas a la realidad operativa de los juzgados y oficinas jurídicas en Venezuela.</p>
+    </div>
+
+    <div class="brand-asymmetric">
+      <article class="pillar-featured reveal">
+        <div>
+          <span class="pillar-num">01 / RIGOR NORMATIVO VENEZOLANO</span>
+          <h3>Legislación vigente compilada con criterio profesional.</h3>
+          <p>Cada módulo desarrollado por Narvaiza parte del estudio directo de la normativa penal venezolana actualizada, integrando reformas recientes y leyes especiales en una estructura clara, verificable y lista para consulta inmediata.</p>
+        </div>
+        <div class="pillar-quote">
+          «La precisión técnica en el despacho judicial ahorra tiempo valioso y eleva el estándar de cada escrito.»
+        </div>
+      </article>
+
+      <div class="pillar-stack">
+        <article class="pillar-card reveal">
+          <span class="pillar-num">02 / AUTONOMÍA 100% OFFLINE EN JUZGADOS</span>
+          <h3>Operación local sin depender de señal ni servidores.</h3>
+          <p>Sabemos que la conectividad en despachos judiciales suele ser intermitente. Nuestro software funciona por completo en tu dispositivo Android, garantizando disponibilidad total y privacidad absoluta de tus causas.</p>
+        </article>
+
+        <article class="pillar-card reveal">
+          <span class="pillar-num">03 / SOBRIEDAD Y VELOCIDAD PROFESIONAL</span>
+          <h3>Herramientas pensadas para el ritmo del escritorio jurídico.</h3>
+          <p>Eliminamos el ruido innecesario para ofrecer flujos directos que te permiten verificar expedientes, consultar normas y preparar borradores forenses en cuestión de segundos.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. DOSIMETRÍA PENAL VE — CAPACIDADES CLAVE (BENTO GRID EN OBSIDIANA) -->
+<section id="producto" class="section-obsidian">
+  <div class="obsidian-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--gold-bright);">Dosimetría Penal VE</div>
+      <h2 style="color:var(--white);">Capacidades diseñadas para el <em>trabajo diario.</em></h2>
+      <p>Todo el soporte normativo y documental que necesitas en tu teléfono Android, reunido en un entorno ágil y confiable.</p>
+    </div>
+
+    <div class="bento-grid">
+      <article class="bento-card span-7 reveal">
+        <div class="bento-icon">📚</div>
+        <div>
+          <span class="bento-tag">Base Normativa</span>
+          <h3 style="margin-top:6px;">Catálogo de 358 tipos penales y 15 leyes vigentes</h3>
+          <p style="margin-top:8px;">Buscador ágil y síntesis normativas al instante para localizar cualquier delito, revisar sus multas asociadas e incorporarlo a tu análisis en segundos.</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-5 reveal">
+        <div class="bento-icon">⚖️</div>
+        <div>
+          <span class="bento-tag">Expedientes Complejos</span>
+          <h3 style="margin-top:6px;">Pluralidad de delitos y modificadores</h3>
+          <p style="margin-top:8px;">Manejo integral de causas con uno o múltiples delitos, circunstancias modificadoras y grados de participación sin complicaciones.</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-4 reveal">
+        <div class="bento-icon">📅</div>
+        <div>
+          <span class="bento-tag">Control de Ejecución</span>
+          <h3 style="margin-top:6px;">Abono de privación preventiva</h3>
+          <p style="margin-top:8px;">Registra la detención preventiva efectiva para conocer el tiempo abonado, el saldo restante y la fecha provisional de finalización.</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-4 reveal">
+        <div class="bento-icon">📄</div>
+        <div>
+          <span class="bento-tag">Documentación Forense</span>
+          <h3 style="margin-top:6px;">Textos listos para copiar o enviar</h3>
+          <p style="margin-top:8px;">Generador de documentos forenses formales listos para copiar o enviar por WhatsApp y correo desde el juzgado o escritorio jurídico.</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-4 reveal">
+        <div class="bento-icon">📖</div>
+        <div>
+          <span class="bento-tag">Referencia Procesal</span>
+          <h3 style="margin-top:6px;">Compendio procesal y dosimétrico</h3>
+          <p style="margin-top:8px;">Compendio normativo integrado para consulta inmediata de reglas esenciales del ejercicio penal venezolano.</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-12 reveal" style="grid-column: span 12; flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;">
+        <div style="display:flex; align-items:center; gap:18px; flex:1; min-width:260px;">
+          <div class="bento-icon" style="flex-shrink:0;">🔒</div>
+          <div>
+            <span class="bento-tag">Autonomía Total</span>
+            <h3 style="margin-top:4px;">Operación 100% offline sin servidores externos</h3>
+            <p style="margin-top:4px;">Funciona sin señal, sin cuentas en la nube y sin exponer los datos de tus expedientes fuera de tu dispositivo Android.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" onclick="descargarAPK()">Descargar APK</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. EDICIONES: GRATUITA VS. LICENCIA PRO -->
+<section id="ediciones" class="section-alabaster">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Ediciones Disponibles</div>
+      <h2>Elige la edición para tu <em>ejercicio profesional.</em></h2>
+      <p>Comienza con la versión gratuita y activa la Licencia PRO directamente en tu dispositivo cuando necesites toda la capacidad forense.</p>
+    </div>
+
+    <div class="plans-grid">
+      <!-- VERSIÓN GRATUITA -->
+      <div class="plan-card reveal">
+        <div>
+          <div class="plan-head">
+            <h3>Versión Gratuita (Demo)</h3>
+            <p>Ideal para conocer la plataforma y consultar normativa</p>
+            <div class="plan-price">$0 <span class="plan-period">Descarga directa</span></div>
+          </div>
+          <ul class="plan-list">
+            <li><span class="chk">✓</span> Descarga directa para Android.</li>
+            <li><span class="chk">✓</span> Acceso al catálogo completo de 358 tipos penales.</li>
+            <li><span class="chk">✓</span> Compendio procesal y síntesis normativas.</li>
+            <li><span class="chk">✓</span> Análisis individual de delito.</li>
+            <li><span class="chk">✓</span> Uso 100% offline sin publicidad.</li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="descargarAPK()">⬇️ Descargar Versión Gratuita</button>
+      </div>
+
+      <!-- LICENCIA PRO (OBSIDIANA Y ORO) -->
+      <div class="plan-card pro reveal">
+        <span class="pro-badge">👑 Licencia PRO</span>
+        <div>
+          <div class="plan-head">
+            <h3>Licencia PRO</h3>
+            <p>Herramienta completa para juzgados, fiscalías y oficinas jurídicas</p>
+            <div class="plan-price" id="lblPrecioPro">$25 <span class="plan-period">/ año</span></div>
+            <div class="plan-savings-note" id="lblPlanNote">Equivale a $2,08/mes • Ahorras 65% frente al plan mensual</div>
+            <div class="billing-toggle" role="tablist" aria-label="Modalidad de licencia PRO">
+              <button type="button" id="btnMensual" onclick="setPlan('MENSUAL')">Mensual</button>
+              <button type="button" id="btnTrimestral" onclick="setPlan('TRIMESTRAL')">Trimestral</button>
+              <button type="button" id="btnAnual" class="active" onclick="setPlan('ANUAL')">
+                <span>Anual</span>
+                <span class="best-value-tag">MEJOR VALOR</span>
+              </button>
+            </div>
+          </div>
+          <ul class="plan-list">
+            <li><span class="chk">✓</span> <strong>Todo lo incluido en la edición gratuita.</strong></li>
+            <li><span class="chk">✓</span> Concurso de delitos para causas complejas.</li>
+            <li><span class="chk">✓</span> Abono de privación preventiva con fechas de finalización.</li>
+            <li><span class="chk">✓</span> Generador y exportación de documentos forenses (copiar, WhatsApp y correo).</li>
+            <li><span class="chk">✓</span> Activación offline vinculada a tu dispositivo.</li>
+          </ul>
+        </div>
+        <button type="button" class="btn btn-gold" id="btnCtaPro" style="width:100%;" onclick="solicitarProWA()">👑 Solicitar Licencia PRO Anual ($25)</button>
+      </div>
+    </div>
+
+    <div class="payment-strip reveal">
+      <strong>Medios de pago aceptados:</strong>
+      <div class="pay-pills">
+        <span class="pay-pill">Pago Móvil (Bs)</span>
+        <span class="pay-pill">Transferencia Bancaria</span>
+        <span class="pay-pill">Binance Pay (USDT)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DESCARGA Y ACTIVACIÓN EN 3 PASOS -->
+<section id="descarga" class="section-obsidian">
+  <div class="obsidian-glow" aria-hidden="true"></div>
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="eyebrow" style="color:var(--gold-bright);">Instalación Rápida</div>
+      <h2 style="color:var(--white);">Descarga y activación en <em>3 pasos.</em></h2>
+      <p>Pon en marcha Dosimetría Penal VE en tu teléfono Android en menos de dos minutos.</p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card reveal">
+        <span class="step-num">PASO 01</span>
+        <h3>Descarga e instala el APK</h3>
+        <p>Obtén el instalador oficial de Dosimetría Penal VE (<span id="lblStepVer">v2.0 Android</span>) e instálalo en tu dispositivo Android.</p>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-num">PASO 02</span>
+        <h3>Envía tu código y realiza el pago</h3>
+        <p>Comparte el código de tu equipo por WhatsApp y realiza tu pago mediante Pago Móvil (Bs), Transferencia Bancaria o Binance Pay (USDT).</p>
+      </article>
+
+      <article class="step-card reveal">
+        <span class="step-num">PASO 03</span>
+        <h3>Ingresa tu llave y activa PRO</h3>
+        <p>Introduce la llave personal que recibirás por WhatsApp y desbloquea la Licencia PRO al instante, sin necesidad de conexión posterior.</p>
+      </article>
+    </div>
+
+    <div class="dl-actions reveal">
+      <button type="button" class="btn btn-gold" style="padding:15px 30px; font-size:0.96rem;" onclick="descargarAPK()">⬇️ Descargar APK Oficial</button>
+      <button type="button" class="btn btn-outline-dark" style="padding:15px 28px; font-size:0.96rem;" onclick="solicitarProWA()">🟢 Solicitar Licencia por WhatsApp</button>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FOOTER SOBRIO -->
+<footer>
+  <div class="container">
+    <div class="footer-lockup">
+      <svg viewBox="0 0 120 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="shaftClipFooter"><polygon points="20,66 100,66 100,83 20,127"/></clipPath></defs>
+        <path d="M38 22V10H82V22" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M26 35V22H94V35" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M26 35H94C104 35 112 43 112 52C112 61 104 68 95 68C87 68 82 62 82 55V48H38V55C38 62 33 68 25 68C16 68 8 61 8 52C8 43 16 35 26 35Z" stroke="currentColor" stroke-width="7.5" stroke-linejoin="round"/>
+        <path d="M24 68H96" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/>
+        <g clip-path="url(#shaftClipFooter)">
+          <line x1="28" y1="68" x2="28" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="44" y1="68" x2="44" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="60" y1="68" x2="60" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="76" y1="68" x2="76" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="92" y1="68" x2="92" y2="130" stroke="currentColor" stroke-width="7.5"/>
+          <line x1="28" y1="81" x2="92" y2="81" stroke="currentColor" stroke-width="6.5"/>
+        </g>
+        <line x1="24" y1="125" x2="96" y2="85" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <line x1="24" y1="135" x2="96" y2="95" stroke="#D4AF37" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="24,147 96,107 96,99 24,139" fill="currentColor"/>
+      </svg>
+      <div class="footer-lockup-txt">
+        <div class="f-main">NARVAIZA</div>
+        <div class="f-sub">MÁXIMA INSTANCIA</div>
+      </div>
+    </div>
+
+    <div class="footer-credit">© 2026 NARVAIZA — MÁXIMA INSTANCIA • Creado por Aitor A Narvaiza G</div>
+    <p class="footer-legal">
+      Dosimetría Penal VE es una herramienta técnica auxiliar de carácter estrictamente referencial y en ningún caso sustituye el análisis jurídico ni el criterio soberano del profesional del Derecho.
+    </p>
+    <button type="button" class="footer-wa" onclick="contactoWA()">🟢 Contacto directo por WhatsApp</button>
+  </div>
+</footer>
+
+<!-- MODAL ELEGANTE CUANDO apkUrl === "#" -->
+<div class="modal-bg" id="modalApk" onclick="if(event.target===this) cerrarModal()">
+  <div class="modal-card">
+    <div class="modal-top">
+      <h3 class="serif" style="font-size:1.18rem;">Descarga de Dosimetría Penal VE</h3>
+      <button type="button" class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+    </div>
+    <p style="font-size:0.88rem; color:var(--charcoal); margin-bottom:18px; line-height:1.6;">
+      El enlace de descarga directa se está preparando en este momento. Puedes solicitar el archivo instalador oficial <strong>DosimetriaPenalVE.apk</strong> (<span id="lblModalVer">v2.0 Android</span>) directamente por WhatsApp y recibirlo al instante.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:10px;">
+      <button type="button" class="btn btn-wa" style="width:100%;" onclick="solicitarApkWA()">🟢 Solicitar APK por WhatsApp</button>
+      <button type="button" class="btn btn-outline" style="width:100%;" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// === CONFIGURACIÓN CENTRALIZADA ===
+const SITE_CONFIG = {
+  whatsapp: "584125741050",
+  apkUrl: "#",
+  version: "v2.0 Android",
+  precioMensual: "$6",
+  precioTrimestral: "$15",
+  precioAnual: "$25"
+};
+
+let planActual = "ANUAL";
+
+function toggleDrawer() {
+  const drawer = document.getElementById("mobileDrawer");
+  if (drawer) drawer.classList.toggle("open");
+}
+
+function abrirWA(msg) {
+  const url = `https://wa.me/${SITE_CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  window.open(url, "_blank", "noopener");
+}
+
+function selectPhoneTab(idx, btn) {
+  document.querySelectorAll(".phone-tab").forEach(t => t.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  document.querySelectorAll(".phone-panel").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById("phone-tab-" + idx);
+  if (target) target.classList.add("active");
+}
+
+const simEstado = { agrav: true, cont: false, adm: false };
+
+function toggleSimCond(clave) {
+  simEstado[clave] = !simEstado[clave];
+  const mapBtn = { agrav: "tglAgrav", cont: "tglCont", adm: "tglAdm" };
+  const mapTxt = { agrav: "Agravantes específicas", cont: "Delito continuado", adm: "Admisión de hechos" };
+  const btn = document.getElementById(mapBtn[clave]);
+  if (btn) {
+    btn.classList.toggle("active", simEstado[clave]);
+    btn.textContent = (simEstado[clave] ? "✓ " : "") + mapTxt[clave];
+  }
+
+  const resVal = document.getElementById("simResVal");
+  const resNote = document.getElementById("simResNote");
+  const resBox = document.getElementById("simResultBox");
+  const { agrav, cont, adm } = simEstado;
+
+  let textoPena = "15 años de Prisión";
+  let nota = "Pena base del delito seleccionado";
+
+  if (agrav && cont && adm) {
+    textoPena = "15 años, 6 meses de Prisión";
+    nota = "Con agravantes, continuidad y admisión";
+  } else if (agrav && cont) {
+    textoPena = "23 años, 4 meses de Prisión";
+    nota = "Con agravantes específicas y continuidad";
+  } else if (agrav && adm) {
+    textoPena = "13 años, 4 meses de Prisión";
+    nota = "Con agravantes específicas y admisión";
+  } else if (cont && adm) {
+    textoPena = "11 años, 8 meses de Prisión";
+    nota = "Con delito continuado y admisión";
+  } else if (agrav) {
+    textoPena = "20 años de Prisión";
+    nota = "Con agravantes específicas activas";
+  } else if (cont) {
+    textoPena = "17 años, 6 meses de Prisión";
+    nota = "Con delito continuado activo";
+  } else if (adm) {
+    textoPena = "10 años de Prisión";
+    nota = "Con admisión de hechos aplicada";
+  }
+
+  if (resVal) resVal.textContent = textoPena;
+  if (resNote) resNote.textContent = nota;
+  if (resBox) {
+    resBox.classList.remove("pulse");
+    void resBox.offsetWidth;
+    resBox.classList.add("pulse");
+  }
+}
+
+function setPlan(tipo) {
+  planActual = tipo;
+  const btnM = document.getElementById("btnMensual");
+  const btnT = document.getElementById("btnTrimestral");
+  const btnA = document.getElementById("btnAnual");
+  const lbl = document.getElementById("lblPrecioPro");
+  const note = document.getElementById("lblPlanNote");
+  const cta = document.getElementById("btnCtaPro");
+
+  if (btnM) btnM.classList.toggle("active", tipo === "MENSUAL");
+  if (btnT) btnT.classList.toggle("active", tipo === "TRIMESTRAL");
+  if (btnA) btnA.classList.toggle("active", tipo === "ANUAL");
+
+  if (tipo === "MENSUAL") {
+    if (lbl) lbl.innerHTML = `${SITE_CONFIG.precioMensual} <span class="plan-period">/ mes</span>`;
+    if (note) note.textContent = "Acceso completo por 30 días • Ideal para causas puntuales";
+    if (cta) cta.textContent = `👑 Solicitar Licencia PRO Mensual (${SITE_CONFIG.precioMensual})`;
+  } else if (tipo === "TRIMESTRAL") {
+    if (lbl) lbl.innerHTML = `${SITE_CONFIG.precioTrimestral} <span class="plan-period">/ 3 meses</span>`;
+    if (note) note.textContent = "Equivale a $5/mes • Ahorras 17%";
+    if (cta) cta.textContent = `👑 Solicitar Licencia PRO Trimestral (${SITE_CONFIG.precioTrimestral})`;
+  } else {
+    if (lbl) lbl.innerHTML = `${SITE_CONFIG.precioAnual} <span class="plan-period">/ año</span>`;
+    if (note) note.textContent = "Equivale a $2,08/mes • Ahorras 65% frente al plan mensual";
+    if (cta) cta.textContent = `👑 Solicitar Licencia PRO Anual (${SITE_CONFIG.precioAnual})`;
+  }
+}
+
+function descargarAPK() {
+  if (SITE_CONFIG.apkUrl && SITE_CONFIG.apkUrl !== "#") {
+    window.open(SITE_CONFIG.apkUrl, "_blank", "noopener");
+  } else {
+    const modal = document.getElementById("modalApk");
+    if (modal) modal.classList.add("open");
+  }
+}
+
+function cerrarModal() {
+  const modal = document.getElementById("modalApk");
+  if (modal) modal.classList.remove("open");
+}
+
+function solicitarApkWA() {
+  cerrarModal();
+  abrirWA(`Hola, deseo recibir el archivo instalador oficial (.APK) de Dosimetría Penal VE (${SITE_CONFIG.version}) de NARVAIZA — Máxima Instancia.`);
+}
+
+function solicitarProWA() {
+  const mapaPlanes = {
+    MENSUAL: `Licencia Mensual (${SITE_CONFIG.precioMensual})`,
+    TRIMESTRAL: `Licencia Trimestral (${SITE_CONFIG.precioTrimestral})`,
+    ANUAL: `Licencia Anual (${SITE_CONFIG.precioAnual})`
+  };
+  const detalle = mapaPlanes[planActual] || mapaPlanes.ANUAL;
+  abrirWA(`Hola, deseo adquirir la Licencia PRO de Dosimetría Penal VE (NARVAIZA — Máxima Instancia) en modalidad ${detalle}. Medios de pago: Pago Móvil (Bs), Transferencia Bancaria o Binance Pay (USDT).`);
+}
+
+function contactoWA() {
+  abrirWA("Hola, deseo información sobre NARVAIZA — Máxima Instancia y la aplicación Dosimetría Penal VE.");
+}
+
+// === INICIALIZACIÓN ===
+(function init() {
+  const verIds = ["lblHeroVer", "lblStepVer", "lblModalVer"];
+  verIds.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = SITE_CONFIG.version;
+  });
+
+  setPlan("ANUAL");
+
+  const navbar = document.getElementById("navbar");
+  window.addEventListener("scroll", () => {
+    if (navbar) navbar.classList.toggle("scrolled", window.scrollY > 18);
+  }, { passive: true });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transitionDelay = `${Math.min(idx * 55, 220)}ms`;
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+})();
+</script>
+</body>
+</html>
