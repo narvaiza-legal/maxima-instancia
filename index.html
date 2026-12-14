@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NARVAIZA — Máxima Instancia | Ingeniería Jurídica Venezolana</title>
-<meta name="description" content="NARVAIZA — Máxima Instancia. Ingeniería jurídica venezolana creadora de Dosimetría Penal VE, software Android 100% offline para juzgados, fiscalías, defensorías y escritorios jurídicos.">
+<title>NARVAIZA — Máxima Instancia | Dosimetría Penal VE</title>
+<meta name="description" content="NARVAIZA — Máxima Instancia. Ingeniería jurídica venezolana creadora de Dosimetría Penal VE, aplicación Android 100% offline para juzgados, fiscalías, defensorías y oficinas jurídicas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,16 +14,17 @@
     --alabaster: #F7F5F0;
     --white: #FFFFFF;
     --obsidian: #090D16;
+    --obsidian-deep: #060910;
     --obsidian-elev: #111827;
-    --obsidian-card: rgba(17, 24, 39, 0.78);
+    --obsidian-card: rgba(17, 24, 39, 0.80);
     --obsidian-line: rgba(255, 255, 255, 0.10);
     --ink: #0F172A;
     --slate: #1E293B;
     --charcoal: #475569;
     --line: #E4DFD4;
-    --gold: #C69736;
+    --gold: #C69B3B;
     --gold-bright: #D4AF37;
-    --gold-soft: rgba(198, 151, 54, 0.12);
+    --gold-soft: rgba(198, 155, 59, 0.12);
     --emerald: #10B981;
     --font-serif: "Fraunces", Georgia, serif;
     --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -67,14 +68,14 @@
   .serif { font-family: var(--font-serif); }
   .mono { font-family: var(--font-mono); }
 
-  /* === 1. BARRA DE NAVEGACIÓN FIJA (GLASSMORPHISM CLARO) === */
+  /* === 1. HEADER MINIMALISTA FIJO === */
   .navbar {
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
     z-index: 1000;
-    background: rgba(247, 245, 240, 0.84);
+    background: rgba(247, 245, 240, 0.86);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border-bottom: 1px solid rgba(15, 23, 42, 0.08);
@@ -82,7 +83,7 @@
   }
 
   .navbar.scrolled {
-    background: rgba(247, 245, 240, 0.94);
+    background: rgba(247, 245, 240, 0.96);
     box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
   }
 
@@ -127,7 +128,7 @@
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 32px;
     list-style: none;
   }
 
@@ -169,7 +170,7 @@
   }
 
   .mobile-drawer.open {
-    max-height: 340px;
+    max-height: 320px;
     border-bottom-color: var(--line);
   }
 
@@ -190,7 +191,7 @@
 
   .mobile-drawer a:last-child { border-bottom: none; }
 
-  /* === BOTONES CON MICROINTERACCIONES === */
+  /* === BOTONES === */
   .btn {
     position: relative;
     overflow: hidden;
@@ -226,7 +227,7 @@
   .btn-gold {
     background: linear-gradient(135deg, var(--gold), var(--gold-bright));
     color: var(--obsidian);
-    box-shadow: 0 12px 30px rgba(198, 151, 54, 0.30);
+    box-shadow: 0 12px 30px rgba(198, 155, 59, 0.30);
   }
 
   .btn-gold:hover {
@@ -247,18 +248,6 @@
     transform: translateY(-2px);
   }
 
-  .btn-outline-dark {
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--white);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-  }
-
-  .btn-outline-dark:hover {
-    border-color: var(--gold-bright);
-    background: rgba(255, 255, 255, 0.10);
-    transform: translateY(-2px);
-  }
-
   .btn-wa {
     background: #25D366;
     color: #052E16;
@@ -272,7 +261,7 @@
 
   .btn-sm { padding: 10px 18px; font-size: 0.82rem; border-radius: 10px; }
 
-  /* === 2. HERO EDITORIAL (ALABASTRO + CUADRÍCULA + ORBE DORADO) === */
+  /* === 2. HERO EDITORIAL (ALABASTRO) === */
   .hero {
     position: relative;
     padding: 132px 0 92px;
@@ -285,8 +274,8 @@
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(15, 23, 42, 0.038) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(15, 23, 42, 0.038) 1px, transparent 1px);
+      linear-gradient(rgba(15, 23, 42, 0.036) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(15, 23, 42, 0.036) 1px, transparent 1px);
     background-size: 52px 52px;
     mask-image: radial-gradient(circle at 68% 42%, black 22%, transparent 82%);
     -webkit-mask-image: radial-gradient(circle at 68% 42%, black 22%, transparent 82%);
@@ -342,12 +331,12 @@
 
   .hero h1 {
     font-family: var(--font-serif);
-    font-size: clamp(2.35rem, 4.4vw, 3.65rem);
+    font-size: clamp(2.35rem, 4.4vw, 3.6rem);
     font-weight: 600;
     line-height: 1.08;
     letter-spacing: -0.025em;
     color: var(--ink);
-    margin-bottom: 22px;
+    margin-bottom: 20px;
   }
 
   .hero h1 em {
@@ -357,10 +346,10 @@
   }
 
   .hero-lead {
-    font-size: 1.03rem;
+    font-size: 1.02rem;
     color: var(--charcoal);
     max-width: 540px;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
     line-height: 1.72;
   }
 
@@ -368,21 +357,32 @@
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 24px;
+    margin-bottom: 30px;
   }
 
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--charcoal);
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    max-width: 520px;
   }
 
-  /* === TELÉFONO FLOTANTE ANIMADO CON MUESTRA INTERACTIVA DE LA CALCULADORA === */
+  .hero-stat-val {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .hero-stat-lbl {
+    font-size: 0.76rem;
+    color: var(--charcoal);
+    margin-top: 2px;
+  }
+
+  /* === TELÉFONO FLOTANTE ANIMADO === */
   .phone-stage {
     position: relative;
     display: flex;
@@ -407,11 +407,11 @@
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 348px;
+    max-width: 356px;
     background: #070B14;
     border-radius: 38px;
     padding: 11px;
-    border: 2px solid rgba(212, 175, 55, 0.42);
+    border: 2px solid rgba(212, 175, 55, 0.44);
     box-shadow: 0 32px 70px rgba(9, 13, 22, 0.34), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     animation: floatPhone 6.5s ease-in-out infinite;
     transition: transform 0.35s ease, box-shadow 0.35s ease;
@@ -435,6 +435,7 @@
     color: #F8FAFC;
     overflow: hidden;
     border: 1px solid rgba(56, 189, 248, 0.22);
+    position: relative;
   }
 
   .phone-status {
@@ -555,29 +556,57 @@
   }
 
   .app-toggles {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 5px;
-    margin-top: 7px;
+    margin-top: 8px;
   }
 
   .app-toggle-pill {
-    padding: 5px 8px;
+    padding: 6px 7px;
     border-radius: 8px;
     border: 1px solid rgba(148, 163, 184, 0.28);
     background: rgba(7, 13, 26, 0.72);
     color: #CBD5E1;
     font-family: var(--font-sans);
-    font-size: 0.64rem;
+    font-size: 0.61rem;
     font-weight: 700;
     cursor: pointer;
+    text-align: left;
     transition: all 0.2s ease;
+    line-height: 1.25;
   }
 
   .app-toggle-pill.active {
     background: rgba(251, 191, 36, 0.16);
     border-color: #FBBF24;
     color: #FDE047;
+  }
+
+  .app-case-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  .app-case-btn {
+    padding: 6px 7px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    background: rgba(7, 13, 26, 0.75);
+    color: #94A3B8;
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .app-case-btn.active {
+    background: rgba(45, 212, 191, 0.18);
+    border-color: #2DD4BF;
+    color: #5EEAD4;
   }
 
   .app-result-box {
@@ -606,7 +635,7 @@
   }
 
   .app-res-val {
-    font-size: 1.05rem;
+    font-size: 1.04rem;
     font-weight: 900;
     color: #FFFFFF;
     margin: 4px 0 2px;
@@ -638,40 +667,17 @@
     display: flex;
     flex-wrap: wrap;
     gap: 5px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
   .app-cpill {
-    font-size: 0.63rem;
+    font-size: 0.62rem;
     font-weight: 700;
     padding: 5px 8px;
     border-radius: 8px;
     background: rgba(45, 212, 191, 0.14);
     border: 1px solid #2DD4BF;
     color: #5EEAD4;
-  }
-
-  .app-cpill.add {
-    background: transparent;
-    border: 1px dashed #38BDF8;
-    color: #38BDF8;
-  }
-
-  .app-badge-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 6px;
-  }
-
-  .app-mini-chip {
-    font-size: 0.6rem;
-    font-weight: 700;
-    padding: 3px 7px;
-    border-radius: 6px;
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    color: #BAE6FD;
   }
 
   .app-date-grid {
@@ -727,7 +733,7 @@
 
   .app-stat-tile b {
     display: block;
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     color: #2DD4BF;
     margin-top: 2px;
   }
@@ -742,7 +748,7 @@
     padding: 8px 9px;
     font-family: var(--font-serif);
     font-style: italic;
-    font-size: 0.66rem;
+    font-size: 0.65rem;
     line-height: 1.48;
     color: #E2E8F0;
     margin-bottom: 8px;
@@ -762,19 +768,45 @@
     font-size: 0.64rem;
     font-weight: 800;
     cursor: pointer;
+    transition: filter 0.18s ease;
   }
 
+  .app-doc-btn:hover { filter: brightness(1.08); }
   .app-doc-btn.copy { background: #34D399; color: #042F2E; }
   .app-doc-btn.share { background: rgba(56, 189, 248, 0.16); border: 1px solid #38BDF8; color: #38BDF8; }
 
-  /* Micro-insignias flotantes alrededor del teléfono */
+  .phone-toast {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    background: rgba(6, 95, 70, 0.96);
+    border: 1px solid #34D399;
+    color: #ECFDF5;
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 0.66rem;
+    font-weight: 800;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 5;
+  }
+
+  .phone-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   .float-badge {
     position: absolute;
     z-index: 4;
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(198, 151, 54, 0.42);
+    border: 1px solid rgba(198, 155, 59, 0.44);
     border-radius: 999px;
     padding: 8px 14px;
     font-size: 0.72rem;
@@ -811,13 +843,13 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* === 3. MARQUESINA ANIMADA EN OBSIDIANA === */
+  /* === 3. MARQUESINA LEGAL (OBSIDIANA) === */
   .marquee-band {
     background: var(--obsidian);
     color: var(--white);
     padding: 30px 0;
-    border-top: 1px solid rgba(212, 175, 55, 0.25);
-    border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    border-top: 1px solid rgba(212, 175, 55, 0.24);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.24);
   }
 
   .marquee-caption {
@@ -841,7 +873,7 @@
     display: flex;
     width: max-content;
     gap: 12px;
-    animation: marqueeRun 44s linear infinite;
+    animation: marqueeRun 46s linear infinite;
   }
 
   .marquee-shell:hover .marquee-track { animation-play-state: paused; }
@@ -887,9 +919,21 @@
     overflow: hidden;
   }
 
+  .obsidian-glow {
+    position: absolute;
+    width: 640px;
+    height: 640px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
   .sec-head {
-    max-width: 720px;
-    margin: 0 auto 54px;
+    max-width: 740px;
+    margin: 0 auto 52px;
     text-align: center;
   }
 
@@ -912,108 +956,131 @@
   .sec-head p { font-size: 0.98rem; color: var(--charcoal); }
   .section-obsidian .sec-head p { color: #94A3B8; }
 
-  /* === 4. LA MARCA — DISEÑO EDITORIAL ASIMÉTRICO === */
-  .brand-asymmetric {
-    display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 24px;
-    align-items: stretch;
-  }
-
-  .pillar-featured {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-xl);
-    padding: 38px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: var(--shadow-soft);
+  /* === 4. ESCENARIO PROTAGÓNICO: DOSIMETRÍA PENAL VE === */
+  .flagship-masthead {
     position: relative;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    z-index: 2;
+    background: linear-gradient(155deg, rgba(20, 28, 46, 0.94) 0%, rgba(9, 13, 22, 0.96) 100%);
+    border: 1.5px solid rgba(212, 175, 55, 0.45);
+    border-radius: var(--radius-xl);
+    padding: 52px 44px;
+    text-align: center;
+    margin-bottom: 58px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    overflow: hidden;
   }
 
-  .pillar-featured:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-    box-shadow: var(--shadow-elev);
+  .flagship-masthead::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: radial-gradient(circle at 50% 30%, black 20%, transparent 80%);
+    -webkit-mask-image: radial-gradient(circle at 50% 30%, black 20%, transparent 80%);
+    pointer-events: none;
   }
 
-  .pillar-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .pillar-card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    padding: 30px;
-    flex: 1;
-    box-shadow: var(--shadow-soft);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-
-  .pillar-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--gold);
-    box-shadow: var(--shadow-elev);
-  }
-
-  .pillar-num {
+  .flagship-eyebrow {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: rgba(212, 175, 55, 0.14);
+    border: 1px solid rgba(212, 175, 55, 0.45);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     font-weight: 700;
-    color: var(--gold);
-    letter-spacing: 1.6px;
-    margin-bottom: 14px;
-    display: block;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+    margin-bottom: 20px;
   }
 
-  .pillar-featured h3 {
+  .flagship-title {
+    position: relative;
+    z-index: 2;
     font-family: var(--font-serif);
-    font-size: 1.75rem;
-    font-weight: 600;
-    line-height: 1.2;
-    margin-bottom: 14px;
+    font-size: clamp(2.5rem, 6.2vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1.03;
+    letter-spacing: -0.025em;
+    color: #FFFFFF;
+    margin-bottom: 18px;
   }
 
-  .pillar-card h3 {
-    font-family: var(--font-serif);
-    font-size: 1.32rem;
+  .flagship-title span {
+    color: var(--gold-bright);
+    font-style: italic;
+  }
+
+  .flagship-sub {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: 0 auto 28px;
+    font-size: clamp(1rem, 1.5vw, 1.18rem);
+    font-weight: 500;
+    color: #E2E8F0;
+    line-height: 1.65;
+  }
+
+  .flagship-meta-bar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .flagship-meta-pill {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
     font-weight: 600;
-    line-height: 1.25;
+    color: #F8FAFC;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
+
+  .flagship-cta-wrap {
+    position: relative;
+    z-index: 2;
+  }
+
+  .modules-header {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 36px;
+  }
+
+  .modules-header h3 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 3vw, 2.3rem);
+    font-weight: 600;
+    color: var(--white);
     margin-bottom: 10px;
   }
 
-  .pillar-featured p, .pillar-card p {
-    font-size: 0.93rem;
-    color: var(--charcoal);
-    line-height: 1.68;
-  }
-
-  .pillar-quote {
-    margin-top: 28px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    font-family: var(--font-serif);
+  .modules-header h3 em {
+    color: var(--gold-bright);
     font-style: italic;
-    font-size: 1.02rem;
-    color: var(--slate);
   }
 
-  /* === 5. BENTO GRID FORENSE (OBSIDIANA) === */
-  .obsidian-glow {
-    position: absolute;
-    width: 520px;
-    height: 520px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, transparent 70%);
-    top: -160px;
-    left: 50%;
-    transform: translateX(-50%);
-    pointer-events: none;
+  .modules-header p {
+    font-size: 0.96rem;
+    color: #94A3B8;
   }
 
   .bento-grid {
@@ -1042,10 +1109,8 @@
     box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45);
   }
 
-  .span-7 { grid-column: span 7; }
-  .span-5 { grid-column: span 5; }
-  .span-4 { grid-column: span 4; }
   .span-6 { grid-column: span 6; }
+  .span-4 { grid-column: span 4; }
 
   .bento-icon {
     width: 44px;
@@ -1068,21 +1133,23 @@
     color: var(--gold-bright);
   }
 
-  .bento-card h3 {
+  .bento-card h4 {
     font-family: var(--font-serif);
-    font-size: 1.3rem;
+    font-size: 1.26rem;
     font-weight: 600;
     color: var(--white);
     line-height: 1.24;
+    margin-top: 6px;
   }
 
   .bento-card p {
     font-size: 0.9rem;
     color: #CBD5E1;
-    line-height: 1.62;
+    line-height: 1.64;
+    margin-top: 8px;
   }
 
-  /* === 6. EDICIONES: GRATUITA VS. LICENCIA PRO === */
+  /* === 5. LICENCIA PRO (ALABASTRO) === */
   .plans-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1181,14 +1248,13 @@
   }
 
   .billing-toggle button {
-    position: relative;
     border: none;
     background: transparent;
     color: #94A3B8;
     font-family: var(--font-sans);
     font-size: 0.76rem;
     font-weight: 700;
-    padding: 9px 8px;
+    padding: 9px 6px;
     border-radius: 7px;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -1256,7 +1322,7 @@
   .plan-card.pro .chk { color: var(--gold-bright); }
 
   .payment-strip {
-    margin-top: 32px;
+    margin-top: 30px;
     background: var(--white);
     border: 1px solid var(--line);
     border-radius: 16px;
@@ -1290,68 +1356,59 @@
     color: var(--ink);
   }
 
-  /* === 7. DESCARGA Y ACTIVACIÓN EN 3 PASOS === */
-  .steps-grid {
+  /* === 6. FILOSOFÍA DE LA FIRMA (OBSIDIANA) === */
+  .firma-grid {
     position: relative;
     z-index: 2;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin-bottom: 40px;
   }
 
-  .step-card {
+  .firma-card {
     background: var(--obsidian-card);
     border: 1px solid var(--obsidian-line);
     border-radius: var(--radius-lg);
-    padding: 28px;
+    padding: 30px;
     transition: transform 0.25s ease, border-color 0.25s ease;
   }
 
-  .step-card:hover {
+  .firma-card:hover {
     transform: translateY(-4px);
     border-color: rgba(212, 175, 55, 0.5);
   }
 
-  .step-num {
+  .firma-num {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.6px;
     color: var(--gold-bright);
-    margin-bottom: 12px;
     display: block;
+    margin-bottom: 12px;
   }
 
-  .step-card h3 {
+  .firma-card h3 {
     font-family: var(--font-serif);
-    font-size: 1.24rem;
+    font-size: 1.28rem;
     font-weight: 600;
     color: var(--white);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
-  .step-card p {
-    font-size: 0.88rem;
+  .firma-card p {
+    font-size: 0.9rem;
     color: #94A3B8;
-    line-height: 1.62;
+    line-height: 1.66;
   }
 
-  .dl-actions {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 14px;
-  }
-
-  /* === 8. FOOTER SOBRIO === */
+  /* === 7. FOOTER (OBSIDIANA PROFUNDA) === */
   footer {
-    background: var(--alabaster);
-    border-top: 1px solid var(--line);
+    background: var(--obsidian-deep);
+    border-top: 1px solid var(--obsidian-line);
     padding: 58px 0 46px;
     text-align: center;
+    color: #94A3B8;
   }
 
   .footer-lockup {
@@ -1364,25 +1421,25 @@
   .footer-lockup svg {
     width: 40px;
     height: 50px;
-    color: var(--ink);
+    color: var(--white);
   }
 
   .footer-lockup-txt { text-align: left; line-height: 1; }
-  .footer-lockup-txt .f-main { font-size: 1.24rem; font-weight: 800; letter-spacing: 4px; color: var(--ink); }
-  .footer-lockup-txt .f-sub { font-size: 0.54rem; font-weight: 800; letter-spacing: 3px; color: var(--gold); margin-top: 5px; }
+  .footer-lockup-txt .f-main { font-size: 1.24rem; font-weight: 800; letter-spacing: 4px; color: var(--white); }
+  .footer-lockup-txt .f-sub { font-size: 0.54rem; font-weight: 800; letter-spacing: 3px; color: var(--gold-bright); margin-top: 5px; }
 
   .footer-credit {
     font-size: 0.86rem;
     font-weight: 700;
-    color: var(--ink);
+    color: var(--white);
     margin-bottom: 10px;
   }
 
   .footer-legal {
     max-width: 700px;
-    margin: 0 auto 18px;
+    margin: 0 auto 20px;
     font-size: 0.77rem;
-    color: var(--charcoal);
+    color: #94A3B8;
     line-height: 1.65;
   }
 
@@ -1392,20 +1449,21 @@
     gap: 8px;
     font-size: 0.84rem;
     font-weight: 700;
-    color: var(--ink);
+    color: var(--white);
     padding: 9px 18px;
     border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
     transition: border-color 0.2s ease, transform 0.2s ease;
   }
 
   .footer-wa:hover {
-    border-color: var(--gold);
+    border-color: var(--gold-bright);
     transform: translateY(-2px);
   }
 
-  /* === MODAL DE DESCARGA === */
+  /* === MODAL DE DESCARGA (SI apkUrl === "#") === */
   .modal-bg {
     position: fixed;
     inset: 0;
@@ -1452,7 +1510,7 @@
     cursor: pointer;
   }
 
-  /* === ANIMACIÓN DE REVELACIÓN AL SCROLL === */
+  /* === REVELACIÓN AL SCROLL === */
   .reveal {
     opacity: 0;
     transform: translateY(24px);
@@ -1467,10 +1525,9 @@
   /* === RESPONSIVE === */
   @media (max-width: 1024px) {
     .hero-grid { grid-template-columns: 1fr; gap: 38px; }
-    .brand-asymmetric { grid-template-columns: 1fr; }
-    .span-7, .span-5, .span-4, .span-6 { grid-column: span 12; }
+    .span-6, .span-4 { grid-column: span 12; }
     .plans-grid { grid-template-columns: 1fr; }
-    .steps-grid { grid-template-columns: 1fr; }
+    .firma-grid { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 780px) {
@@ -1478,19 +1535,21 @@
     .menu-toggle { display: inline-flex; }
     .hero { padding: 112px 0 68px; }
     .section-alabaster, .section-obsidian { padding: 70px 0; }
-    .pillar-featured, .plan-card { padding: 28px 22px; }
+    .flagship-masthead { padding: 36px 22px; }
+    .plan-card { padding: 28px 22px; }
     .float-badge.fb-top { top: 4px; right: 4px; font-size: 0.66rem; padding: 6px 11px; }
     .float-badge.fb-bot { bottom: 4px; left: 4px; font-size: 0.66rem; padding: 6px 11px; }
   }
 
   @media (max-width: 480px) {
-    .hero-ctas .btn, .dl-actions .btn { width: 100%; }
+    .hero-ctas .btn { width: 100%; }
+    .hero-stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
   }
 </style>
 </head>
 <body>
 
-<!-- 1. BARRA DE NAVEGACIÓN FIJA -->
+<!-- 1. HEADER MINIMALISTA FIJO -->
 <nav class="navbar" id="navbar">
   <div class="container nav-inner">
     <a href="#inicio" class="brand-lockup" aria-label="NARVAIZA Máxima Instancia">
@@ -1519,24 +1578,22 @@
     </a>
 
     <ul class="nav-links">
-      <li><a href="#la-marca">La Marca</a></li>
-      <li><a href="#producto">Dosimetría Penal VE</a></li>
-      <li><a href="#ediciones">Ediciones</a></li>
-      <li><a href="#descarga">Descarga</a></li>
+      <li><a href="#app-insignia">Dosimetría Penal VE</a></li>
+      <li><a href="#licencia-pro">Licencia PRO</a></li>
+      <li><a href="#la-firma">La Firma</a></li>
     </ul>
 
     <div class="nav-actions">
-      <button type="button" class="btn btn-ink btn-sm nav-cta-desk" onclick="descargarAPK()">Descargar APK</button>
+      <button type="button" class="btn btn-ink btn-sm nav-cta-desk" onclick="descargarAPK()">Descargar App</button>
       <button type="button" class="menu-toggle" onclick="toggleDrawer()" aria-label="Abrir menú">☰</button>
     </div>
   </div>
 
   <div class="mobile-drawer" id="mobileDrawer">
     <div class="mobile-drawer-inner">
-      <a href="#la-marca" onclick="toggleDrawer()">La Marca</a>
-      <a href="#producto" onclick="toggleDrawer()">Dosimetría Penal VE</a>
-      <a href="#ediciones" onclick="toggleDrawer()">Ediciones</a>
-      <a href="#descarga" onclick="toggleDrawer()">Descarga</a>
+      <a href="#app-insignia" onclick="toggleDrawer()">Dosimetría Penal VE</a>
+      <a href="#licencia-pro" onclick="toggleDrawer()">Licencia PRO</a>
+      <a href="#la-firma" onclick="toggleDrawer()">La Firma</a>
     </div>
   </div>
 </nav>
@@ -1546,25 +1603,32 @@
   <div class="hero-orb" aria-hidden="true"></div>
   <div class="container hero-grid">
     <div class="reveal visible">
-      <div class="eyebrow"><span class="dot"></span> NARVAIZA • MÁXIMA INSTANCIA — INGENIERÍA JURÍDICA VENEZOLANA</div>
-      <h1>Precisión jurídica diseñada para el <em>ejercicio penal</em> diario.</h1>
+      <div class="eyebrow"><span class="dot"></span> NARVAIZA — MÁXIMA INSTANCIA • INGENIERÍA JURÍDICA</div>
+      <h1>Rigor jurídico al alcance de tu <em>despacho penal.</em></h1>
       <p class="hero-lead">
-        <strong>Narvaiza — Máxima Instancia</strong> desarrolla tecnología legal autónoma para el foro venezolano. Presentamos <strong>Dosimetría Penal VE</strong>, nuestra aplicación insignia para el trabajo cotidiano en juzgados, fiscalías, defensorías y escritorios jurídicos.
+        Presentamos <strong>Dosimetría Penal VE</strong>, la aplicación móvil insignia de <strong>NARVAIZA — MÁXIMA INSTANCIA</strong> creada para jueces, fiscales, defensores y abogados penalistas en Venezuela.
       </p>
       <div class="hero-ctas">
-        <button type="button" class="btn btn-ink" onclick="descargarAPK()">⬇️ Descargar Versión Gratuita</button>
-        <a href="#ediciones" class="btn btn-outline">Adquirir Licencia PRO</a>
+        <button type="button" class="btn btn-ink" onclick="descargarAPK()">⬇️ Descargar APK — <span id="lblHeroBtnVer">v2.0 Android</span></button>
+        <a href="#licencia-pro" class="btn btn-outline">Ver Planes PRO</a>
       </div>
-      <div class="hero-meta">
-        <span id="lblHeroVer">v2.0 Android</span>
-        <span>•</span>
-        <span>Operación 100% Offline</span>
-        <span>•</span>
-        <span>Pago Móvil • Transferencia • Binance Pay</span>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val">15 Leyes</div>
+          <div class="hero-stat-lbl">Normativa vigente</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">358 Delitos</div>
+          <div class="hero-stat-lbl">Catálogo integrado</div>
+        </div>
+        <div>
+          <div class="hero-stat-val">100% Offline</div>
+          <div class="hero-stat-lbl">Uso en juzgados</div>
+        </div>
       </div>
     </div>
 
-    <!-- Teléfono Flotante y Animado con Muestra Interactiva de la Calculadora -->
+    <!-- Teléfono Flotante Animado con Vista Previa Interactiva -->
     <div class="phone-stage reveal visible">
       <div class="phone-aura" aria-hidden="true"></div>
       <div class="float-badge fb-top">⚡ 100% Offline en Juzgado</div>
@@ -1593,46 +1657,48 @@
           <div class="phone-panel active" id="phone-tab-0">
             <div class="app-card">
               <span class="app-card-lbl">Delito Seleccionado</span>
-              <div class="app-offense">Violencia Sexual Agravada</div>
-              <div class="app-offense-sub">LOSDMVLV • Pena de Prisión</div>
+              <div class="app-offense">Robo Agravado — Art. 458 CP</div>
+              <div class="app-offense-sub">Código Penal • Pena de Prisión</div>
               <div class="app-toggles">
-                <button type="button" class="app-toggle-pill active" id="tglAgrav" onclick="toggleSimCond('agrav')">✓ Agravantes específicas</button>
-                <button type="button" class="app-toggle-pill" id="tglCont" onclick="toggleSimCond('cont')">Delito continuado</button>
-                <button type="button" class="app-toggle-pill" id="tglAdm" onclick="toggleSimCond('adm')">Admisión de hechos</button>
+                <button type="button" class="app-toggle-pill" id="tglAten" onclick="toggleSimCond('aten')">Atenuante Art. 74 CP</button>
+                <button type="button" class="app-toggle-pill active" id="tglAgrav" onclick="toggleSimCond('agrav')">✓ Agravante Específica</button>
+                <button type="button" class="app-toggle-pill" id="tglCont" onclick="toggleSimCond('cont')">Delito Continuado Art. 99 CP</button>
+                <button type="button" class="app-toggle-pill" id="tglAdm" onclick="toggleSimCond('adm')">Admisión Art. 375 COPP</button>
               </div>
             </div>
 
             <div class="app-result-box" id="simResultBox">
               <div class="app-res-top">Pena Definitiva</div>
-              <div class="app-res-val" id="simResVal">20 años de Prisión</div>
-              <div class="app-res-note" id="simResNote">Con agravantes específicas activas</div>
+              <div class="app-res-val" id="simResVal">18 años de Prisión</div>
+              <div class="app-res-note" id="simResNote">Agravante específica aplicada</div>
             </div>
 
-            <button type="button" class="app-cta-mini" onclick="selectPhoneTab(2, document.querySelectorAll('.phone-tab')[2])">⚖️ Generar Motivación Forense</button>
+            <button type="button" class="app-cta-mini" onclick="selectPhoneTab(2, document.querySelectorAll('.phone-tab')[2])">⚖️ Ver Redacción Forense</button>
           </div>
 
           <!-- TAB 2: CONCURSO -->
           <div class="phone-panel" id="phone-tab-1">
+            <div class="app-case-switch">
+              <button type="button" class="app-case-btn active" id="btnCaso0" onclick="selectConcursoCase(0)">Causa A: Robo + Porte</button>
+              <button type="button" class="app-case-btn" id="btnCaso1" onclick="selectConcursoCase(1)">Causa B: Violencia + Amenaza</button>
+            </div>
+
             <div class="app-card">
-              <span class="app-card-lbl">Delitos en la Causa</span>
-              <div class="app-crime-pills">
-                <span class="app-cpill">#1 Homicidio Intencional</span>
-                <span class="app-cpill">#2 Porte Ilícito de Arma</span>
-                <span class="app-cpill add">+ Añadir Delito</span>
+              <span class="app-card-lbl">Delitos en el Expediente</span>
+              <div class="app-crime-pills" id="concPills">
+                <span class="app-cpill">#1 Robo Agravado (Art. 458 CP)</span>
+                <span class="app-cpill">#2 Porte Ilícito de Arma de Fuego</span>
               </div>
-              <div class="app-badge-row">
-                <span class="app-mini-chip">Causa acumulada</span>
-                <span class="app-mini-chip">Especie unificada</span>
-              </div>
+              <div class="app-offense-sub" id="concSub">Expediente con pluralidad de tipos penales</div>
             </div>
 
-            <div class="app-result-box">
-              <div class="app-res-top">Pena Definitiva</div>
-              <div class="app-res-val">17 años de Presidio</div>
-              <div class="app-res-note">Resultado listo para incorporar al expediente</div>
+            <div class="app-result-box" id="concResultBox">
+              <div class="app-res-top">Pena Definitiva Unificada</div>
+              <div class="app-res-val" id="concResVal">16 años, 6 meses de Prisión</div>
+              <div class="app-res-note" id="concResNote">Resultado consolidado para el expediente</div>
             </div>
 
-            <button type="button" class="app-cta-mini" onclick="selectPhoneTab(2, document.querySelectorAll('.phone-tab')[2])">📄 Ver Cómputo y Acta Forense</button>
+            <button type="button" class="app-cta-mini" onclick="selectPhoneTab(2, document.querySelectorAll('.phone-tab')[2])">📄 Ir a Abono y Acta</button>
           </div>
 
           <!-- TAB 3: ABONO Y ACTA -->
@@ -1643,163 +1709,146 @@
                 <span style="color:#FBBF24;">📅</span>
               </div>
               <div class="app-date-box">
-                <div><span>Cómputo</span>13/12/2026</div>
+                <div><span>Cómputo</span>14/12/2026</div>
                 <span style="color:#FBBF24;">📅</span>
               </div>
             </div>
 
             <div class="app-stats-3">
               <div class="app-stat-tile"><span>Abonado</span><b>1a, 9m</b></div>
-              <div class="app-stat-tile"><span>Restante</span><b>15a, 3m</b></div>
-              <div class="app-stat-tile gold"><span>Finaliza</span><b>14/03/2042</b></div>
+              <div class="app-stat-tile"><span>Restante</span><b>14a, 9m</b></div>
+              <div class="app-stat-tile gold"><span>Finaliza</span><b>14/09/2041</b></div>
             </div>
 
             <div class="app-doc-box">
-              «MOTIVACIÓN FORENSE LISTA PARA DESPACHO: Determinada la sanción definitiva y abonado el tiempo de privación preventiva efectiva, queda fijada la fecha provisional de culminación...»
+              «CÓMPUTO PREVENTIVO (ARTS. 349 Y 476 COPP): Abonada la privación judicial preventiva efectiva desde el 14/03/2025, queda establecida la pena líquida restante y la fecha provisional de culminación...»
             </div>
 
             <div class="app-doc-actions">
-              <button type="button" class="app-doc-btn copy" onclick="descargarAPK()">📋 Copiar</button>
-              <button type="button" class="app-doc-btn share" onclick="descargarAPK()">📲 WhatsApp / Correo</button>
+              <button type="button" class="app-doc-btn copy" onclick="showPhoneToast('✓ Borrador forense copiado al portapapeles')">📋 Copiar</button>
+              <button type="button" class="app-doc-btn share" onclick="showPhoneToast('📲 Listo para enviar por WhatsApp')">📲 WhatsApp</button>
             </div>
           </div>
+
+          <div class="phone-toast" id="phoneToast">✓ Listo</div>
         </div>
       </div>
     </div>
   </div>
 </header>
 
-<!-- 3. MARQUESINA ANIMADA EN OBSIDIANA -->
-<section class="marquee-band" aria-label="Leyes venezolanas integradas">
+<!-- 3. MARQUESINA LEGAL ANIMADA (OBSIDIANA) -->
+<section class="marquee-band" aria-label="15 leyes penales venezolanas integradas">
   <div class="container">
     <div class="marquee-caption">15 cuerpos normativos venezolanos integrados en Dosimetría Penal VE</div>
   </div>
   <div class="marquee-shell">
     <div class="marquee-track">
       <span class="law-pill">Código Penal</span>
-      <span class="law-pill">LOSDMVLV</span>
+      <span class="law-pill">COPP</span>
+      <span class="law-pill">LOSDMVLV (2021)</span>
+      <span class="law-pill">LOPNNA</span>
+      <span class="law-pill">Ley para el Desarme y Control de Armas</span>
+      <span class="law-pill">Hurto y Robo de Vehículos</span>
+      <span class="law-pill">Ley Orgánica de Minas (2026)</span>
       <span class="law-pill">Ley Orgánica de Drogas</span>
       <span class="law-pill">LOCDOFT</span>
-      <span class="law-pill">Ley contra la Corrupción</span>
-      <span class="law-pill">Ley de Desarme</span>
-      <span class="law-pill">Hurto y Robo de Vehículos</span>
-      <span class="law-pill">Ley Orgánica de Minas 2026</span>
-      <span class="law-pill">Ley contra la Tortura</span>
+      <span class="law-pill">Ley contra la Corrupción (2022)</span>
+      <span class="law-pill">Ley Especial contra la Tortura</span>
       <span class="law-pill">Delitos Informáticos</span>
       <span class="law-pill">Ley Penal del Ambiente</span>
-      <span class="law-pill">LOPNNA Sanciones Penales</span>
-      <span class="law-pill">Ley de Contrabando</span>
-      <span class="law-pill">COPP</span>
-      <!-- Duplicado para ciclo continuo -->
+      <span class="law-pill">Ley sobre el Delito de Contrabando</span>
+      <!-- Duplicado para desplazamiento continuo -->
       <span class="law-pill">Código Penal</span>
-      <span class="law-pill">LOSDMVLV</span>
+      <span class="law-pill">COPP</span>
+      <span class="law-pill">LOSDMVLV (2021)</span>
+      <span class="law-pill">LOPNNA</span>
+      <span class="law-pill">Ley para el Desarme y Control de Armas</span>
+      <span class="law-pill">Hurto y Robo de Vehículos</span>
+      <span class="law-pill">Ley Orgánica de Minas (2026)</span>
       <span class="law-pill">Ley Orgánica de Drogas</span>
       <span class="law-pill">LOCDOFT</span>
-      <span class="law-pill">Ley contra la Corrupción</span>
-      <span class="law-pill">Ley de Desarme</span>
-      <span class="law-pill">Hurto y Robo de Vehículos</span>
-      <span class="law-pill">Ley Orgánica de Minas 2026</span>
-      <span class="law-pill">Ley contra la Tortura</span>
+      <span class="law-pill">Ley contra la Corrupción (2022)</span>
+      <span class="law-pill">Ley Especial contra la Tortura</span>
       <span class="law-pill">Delitos Informáticos</span>
       <span class="law-pill">Ley Penal del Ambiente</span>
-      <span class="law-pill">LOPNNA Sanciones Penales</span>
-      <span class="law-pill">Ley de Contrabando</span>
-      <span class="law-pill">COPP</span>
+      <span class="law-pill">Ley sobre el Delito de Contrabando</span>
     </div>
   </div>
 </section>
 
-<!-- 4. LA MARCA — NARVAIZA MÁXIMA INSTANCIA -->
-<section id="la-marca" class="section-alabaster">
-  <div class="container">
-    <div class="sec-head reveal">
-      <div class="eyebrow">La Marca</div>
-      <h2>Narvaiza — <em>Máxima Instancia</em></h2>
-      <p>Construimos herramientas de ingeniería jurídica sobrias, confiables y adaptadas a la realidad operativa de los juzgados y oficinas jurídicas en Venezuela.</p>
-    </div>
-
-    <div class="brand-asymmetric">
-      <article class="pillar-featured reveal">
-        <div>
-          <span class="pillar-num">01 / RIGOR NORMATIVO VENEZOLANO</span>
-          <h3>Legislación vigente compilada con criterio profesional.</h3>
-          <p>Cada módulo desarrollado por Narvaiza parte del estudio directo de la normativa penal venezolana actualizada, integrando reformas recientes y leyes especiales en una estructura clara, verificable y lista para consulta inmediata.</p>
-        </div>
-        <div class="pillar-quote">
-          «La precisión técnica en el despacho judicial ahorra tiempo valioso y eleva el estándar de cada escrito.»
-        </div>
-      </article>
-
-      <div class="pillar-stack">
-        <article class="pillar-card reveal">
-          <span class="pillar-num">02 / AUTONOMÍA 100% OFFLINE EN JUZGADOS</span>
-          <h3>Operación local sin depender de señal ni servidores.</h3>
-          <p>Sabemos que la conectividad en despachos judiciales suele ser intermitente. Nuestro software funciona por completo en tu dispositivo Android, garantizando disponibilidad total y privacidad absoluta de tus causas.</p>
-        </article>
-
-        <article class="pillar-card reveal">
-          <span class="pillar-num">03 / SOBRIEDAD Y VELOCIDAD PROFESIONAL</span>
-          <h3>Herramientas pensadas para el ritmo del escritorio jurídico.</h3>
-          <p>Eliminamos el ruido innecesario para ofrecer flujos directos que te permiten verificar expedientes, consultar normas y preparar borradores forenses en cuestión de segundos.</p>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 5. DOSIMETRÍA PENAL VE — CAPACIDADES CLAVE (BENTO GRID EN OBSIDIANA) -->
-<section id="producto" class="section-obsidian">
+<!-- 4. ESCENARIO PROTAGÓNICO: APLICACIÓN INSIGNIA DOSIMETRÍA PENAL VE -->
+<section id="app-insignia" class="section-obsidian">
   <div class="obsidian-glow" aria-hidden="true"></div>
   <div class="container">
-    <div class="sec-head reveal">
-      <div class="eyebrow" style="color:var(--gold-bright);">Dosimetría Penal VE</div>
-      <h2 style="color:var(--white);">Capacidades diseñadas para el <em>trabajo diario.</em></h2>
-      <p>Todo el soporte normativo y documental que necesitas en tu teléfono Android, reunido en un entorno ágil y confiable.</p>
+    <!-- Cabecera Monumental del Producto Insignia -->
+    <div class="flagship-masthead reveal">
+      <div class="flagship-eyebrow">APLICACIÓN INSIGNIA • ANDROID</div>
+      <h2 class="flagship-title">DOSIMETRÍA PENAL <span>VE</span></h2>
+      <p class="flagship-sub">
+        Nuestra aplicación insignia para el cálculo de penas, control de cómputos preventivos y redacción forense en el ejercicio penal venezolano.
+      </p>
+      <div class="flagship-meta-bar">
+        <span class="flagship-meta-pill" id="lblMastheadVer">Versión v2.0 Android</span>
+        <span class="flagship-meta-pill">15 Leyes • 358 Delitos</span>
+        <span class="flagship-meta-pill">Operación 100% Offline</span>
+        <span class="flagship-meta-pill">Descarga Directa APK</span>
+      </div>
+      <div class="flagship-cta-wrap">
+        <button type="button" class="btn btn-gold" style="padding:15px 30px; font-size:0.95rem;" onclick="descargarAPK()">⬇️ Descargar Dosimetría Penal VE</button>
+      </div>
     </div>
 
+    <!-- Encabezado explícito de módulos -->
+    <div class="modules-header reveal">
+      <h3>¿Qué incluye <em>Dosimetría Penal VE</em>?</h3>
+      <p>Seis módulos diseñados para responder con rigor en juzgados, fiscalías, defensorías y oficinas jurídicas.</p>
+    </div>
+
+    <!-- Bento Grid de 6 Módulos -->
     <div class="bento-grid">
-      <article class="bento-card span-7 reveal">
+      <article class="bento-card span-6 reveal">
         <div class="bento-icon">📚</div>
         <div>
-          <span class="bento-tag">Base Normativa</span>
-          <h3 style="margin-top:6px;">Catálogo de 358 tipos penales y 15 leyes vigentes</h3>
-          <p style="margin-top:8px;">Buscador ágil y síntesis normativas al instante para localizar cualquier delito, revisar sus multas asociadas e incorporarlo a tu análisis en segundos.</p>
+          <span class="bento-tag">Módulo 01</span>
+          <h4>Catálogo Normativo Venezolano (358 Delitos)</h4>
+          <p>Reúne los tipos penales del Código Penal y 14 leyes penales especiales vigentes, incluyendo la Ley Orgánica de Minas 2026, LOSDMVLV 2021 y Ley contra la Corrupción 2022.</p>
         </div>
       </article>
 
-      <article class="bento-card span-5 reveal">
+      <article class="bento-card span-6 reveal">
+        <div class="bento-icon">🔍</div>
+        <div>
+          <span class="bento-tag">Módulo 02</span>
+          <h4>Búsqueda Instantánea y Síntesis Normativa</h4>
+          <p>Encuentra cualquier delito o artículo en segundos y revisa su síntesis legal antes de cargarlo a tu causa.</p>
+        </div>
+      </article>
+
+      <article class="bento-card span-4 reveal">
         <div class="bento-icon">⚖️</div>
         <div>
-          <span class="bento-tag">Expedientes Complejos</span>
-          <h3 style="margin-top:6px;">Pluralidad de delitos y modificadores</h3>
-          <p style="margin-top:8px;">Manejo integral de causas con uno o múltiples delitos, circunstancias modificadoras y grados de participación sin complicaciones.</p>
+          <span class="bento-tag">Módulo 03</span>
+          <h4>Causas Individuales y Concurso Real</h4>
+          <p>Integra múltiples delitos dentro de un mismo expediente con resultados unificados y alertas legales oportunas.</p>
         </div>
       </article>
 
       <article class="bento-card span-4 reveal">
         <div class="bento-icon">📅</div>
         <div>
-          <span class="bento-tag">Control de Ejecución</span>
-          <h3 style="margin-top:6px;">Abono de privación preventiva</h3>
-          <p style="margin-top:8px;">Registra la detención preventiva efectiva para conocer el tiempo abonado, el saldo restante y la fecha provisional de finalización.</p>
+          <span class="bento-tag">Módulo 04</span>
+          <h4>Abono Preventivo y Fechas Exactas</h4>
+          <p>Controla el tiempo de privación judicial preventiva efectiva, la pena líquida restante y la fecha provisional de finalización conforme a los artículos 349 y 476 del COPP.</p>
         </div>
       </article>
 
       <article class="bento-card span-4 reveal">
         <div class="bento-icon">📄</div>
         <div>
-          <span class="bento-tag">Documentación Forense</span>
-          <h3 style="margin-top:6px;">Textos listos para copiar o enviar</h3>
-          <p style="margin-top:8px;">Generador de documentos forenses formales listos para copiar o enviar por WhatsApp y correo desde el juzgado o escritorio jurídico.</p>
-        </div>
-      </article>
-
-      <article class="bento-card span-4 reveal">
-        <div class="bento-icon">📖</div>
-        <div>
-          <span class="bento-tag">Referencia Procesal</span>
-          <h3 style="margin-top:6px;">Compendio procesal y dosimétrico</h3>
-          <p style="margin-top:8px;">Compendio normativo integrado para consulta inmediata de reglas esenciales del ejercicio penal venezolano.</p>
+          <span class="bento-tag">Módulo 05</span>
+          <h4>Redacción Forense Lista para Usar</h4>
+          <p>Genera en segundos la Motivación de la Dosimetría y el Cómputo de Detención para copiarlos o compartirlos por WhatsApp y correo desde tu despacho.</p>
         </div>
       </article>
 
@@ -1807,9 +1856,9 @@
         <div style="display:flex; align-items:center; gap:18px; flex:1; min-width:260px;">
           <div class="bento-icon" style="flex-shrink:0;">🔒</div>
           <div>
-            <span class="bento-tag">Autonomía Total</span>
-            <h3 style="margin-top:4px;">Operación 100% offline sin servidores externos</h3>
-            <p style="margin-top:4px;">Funciona sin señal, sin cuentas en la nube y sin exponer los datos de tus expedientes fuera de tu dispositivo Android.</p>
+            <span class="bento-tag">Módulo 06</span>
+            <h4>Compendio Procesal y Trabajo 100% Offline</h4>
+            <p>Consulta normativa procesal y dosimétrica clave del CP y COPP sin conexión a internet, garantizando privacidad absoluta en juzgados y oficinas jurídicas.</p>
           </div>
         </div>
         <button type="button" class="btn btn-gold btn-sm" onclick="descargarAPK()">Descargar APK</button>
@@ -1818,44 +1867,43 @@
   </div>
 </section>
 
-<!-- 6. EDICIONES: GRATUITA VS. LICENCIA PRO -->
-<section id="ediciones" class="section-alabaster">
+<!-- 5. LICENCIA PRO (ALABASTRO) -->
+<section id="licencia-pro" class="section-alabaster">
   <div class="container">
     <div class="sec-head reveal">
-      <div class="eyebrow">Ediciones Disponibles</div>
+      <div class="eyebrow">Ediciones de Dosimetría Penal VE</div>
       <h2>Elige la edición para tu <em>ejercicio profesional.</em></h2>
-      <p>Comienza con la versión gratuita y activa la Licencia PRO directamente en tu dispositivo cuando necesites toda la capacidad forense.</p>
+      <p>Instala la Edición Libre directamente en tu dispositivo Android y activa la Licencia PRO cuando requieras toda la capacidad forense.</p>
     </div>
 
     <div class="plans-grid">
-      <!-- VERSIÓN GRATUITA -->
+      <!-- EDICIÓN LIBRE -->
       <div class="plan-card reveal">
         <div>
           <div class="plan-head">
-            <h3>Versión Gratuita (Demo)</h3>
-            <p>Ideal para conocer la plataforma y consultar normativa</p>
+            <h3>Edición Libre (Gratuita)</h3>
+            <p>Ideal para consulta normativa y cálculo individual</p>
             <div class="plan-price">$0 <span class="plan-period">Descarga directa</span></div>
           </div>
           <ul class="plan-list">
-            <li><span class="chk">✓</span> Descarga directa para Android.</li>
-            <li><span class="chk">✓</span> Acceso al catálogo completo de 358 tipos penales.</li>
+            <li><span class="chk">✓</span> Calculadora individual de penas para Android.</li>
+            <li><span class="chk">✓</span> Catálogo completo de 358 delitos en 15 leyes vigentes.</li>
             <li><span class="chk">✓</span> Compendio procesal y síntesis normativas.</li>
-            <li><span class="chk">✓</span> Análisis individual de delito.</li>
-            <li><span class="chk">✓</span> Uso 100% offline sin publicidad.</li>
+            <li><span class="chk">✓</span> Operación 100% offline sin publicidad.</li>
           </ul>
         </div>
-        <button type="button" class="btn btn-outline" style="width:100%;" onclick="descargarAPK()">⬇️ Descargar Versión Gratuita</button>
+        <button type="button" class="btn btn-outline" style="width:100%;" onclick="descargarAPK()">⬇️ Descargar APK Gratis</button>
       </div>
 
-      <!-- LICENCIA PRO (OBSIDIANA Y ORO) -->
+      <!-- LICENCIA PRO -->
       <div class="plan-card pro reveal">
         <span class="pro-badge">👑 Licencia PRO</span>
         <div>
           <div class="plan-head">
-            <h3>Licencia PRO</h3>
-            <p>Herramienta completa para juzgados, fiscalías y oficinas jurídicas</p>
-            <div class="plan-price" id="lblPrecioPro">$25 <span class="plan-period">/ año</span></div>
-            <div class="plan-savings-note" id="lblPlanNote">Equivale a $2,08/mes • Ahorras 65% frente al plan mensual</div>
+            <h3>Licencia PRO (Edición Completa)</h3>
+            <p>Capacidad integral para juzgados, fiscalías, defensorías y oficinas jurídicas</p>
+            <div class="plan-price" id="lblPrecioPro">$25 <span class="plan-period">/ 12 meses</span></div>
+            <div class="plan-savings-note" id="lblPlanNote">Equivale a $2,08/mes • Mejor valor para uso continuo</div>
             <div class="billing-toggle" role="tablist" aria-label="Modalidad de licencia PRO">
               <button type="button" id="btnMensual" onclick="setPlan('MENSUAL')">Mensual</button>
               <button type="button" id="btnTrimestral" onclick="setPlan('TRIMESTRAL')">Trimestral</button>
@@ -1866,11 +1914,11 @@
             </div>
           </div>
           <ul class="plan-list">
-            <li><span class="chk">✓</span> <strong>Todo lo incluido en la edición gratuita.</strong></li>
-            <li><span class="chk">✓</span> Concurso de delitos para causas complejas.</li>
-            <li><span class="chk">✓</span> Abono de privación preventiva con fechas de finalización.</li>
-            <li><span class="chk">✓</span> Generador y exportación de documentos forenses (copiar, WhatsApp y correo).</li>
-            <li><span class="chk">✓</span> Activación offline vinculada a tu dispositivo.</li>
+            <li><span class="chk">✓</span> <strong>Todo lo incluido en la Edición Libre.</strong></li>
+            <li><span class="chk">✓</span> Concurso Real ilimitado dentro del mismo expediente.</li>
+            <li><span class="chk">✓</span> Abono Preventivo con fechas de cumplimiento (Arts. 349 y 476 COPP).</li>
+            <li><span class="chk">✓</span> Generador Dual de Actas Forenses (copia y envío directo).</li>
+            <li><span class="chk">✓</span> Activación 100% offline vinculada a tu equipo.</li>
           </ul>
         </div>
         <button type="button" class="btn btn-gold" id="btnCtaPro" style="width:100%;" onclick="solicitarProWA()">👑 Solicitar Licencia PRO Anual ($25)</button>
@@ -1888,44 +1936,39 @@
   </div>
 </section>
 
-<!-- 7. DESCARGA Y ACTIVACIÓN EN 3 PASOS -->
-<section id="descarga" class="section-obsidian">
+<!-- 6. FILOSOFÍA DE LA FIRMA (OBSIDIANA) -->
+<section id="la-firma" class="section-obsidian">
   <div class="obsidian-glow" aria-hidden="true"></div>
   <div class="container">
     <div class="sec-head reveal">
-      <div class="eyebrow" style="color:var(--gold-bright);">Instalación Rápida</div>
-      <h2 style="color:var(--white);">Descarga y activación en <em>3 pasos.</em></h2>
-      <p>Pon en marcha Dosimetría Penal VE en tu teléfono Android en menos de dos minutos.</p>
+      <div class="eyebrow" style="color:var(--gold-bright);">La Firma</div>
+      <h2 style="color:var(--white);">NARVAIZA — <em>Máxima Instancia</em></h2>
+      <p>Casa de ingeniería jurídica fundada por <strong>Aitor A. Narvaiza G.</strong>, dedicada a crear herramientas sobrias y autónomas para el ejercicio penal venezolano.</p>
     </div>
 
-    <div class="steps-grid">
-      <article class="step-card reveal">
-        <span class="step-num">PASO 01</span>
-        <h3>Descarga e instala el APK</h3>
-        <p>Obtén el instalador oficial de Dosimetría Penal VE (<span id="lblStepVer">v2.0 Android</span>) e instálalo en tu dispositivo Android.</p>
+    <div class="firma-grid">
+      <article class="firma-card reveal">
+        <span class="firma-num">01 / INDEPENDENCIA TÉCNICA</span>
+        <h3>Diseñada desde la práctica venezolana.</h3>
+        <p>Cada herramienta responde a las exigencias reales de juzgados, despachos judiciales, fiscalías, defensorías y oficinas jurídicas en todo el país.</p>
       </article>
 
-      <article class="step-card reveal">
-        <span class="step-num">PASO 02</span>
-        <h3>Envía tu código y realiza el pago</h3>
-        <p>Comparte el código de tu equipo por WhatsApp y realiza tu pago mediante Pago Móvil (Bs), Transferencia Bancaria o Binance Pay (USDT).</p>
+      <article class="firma-card reveal">
+        <span class="firma-num">02 / PRIVACIDAD LOCAL ABSOLUTA</span>
+        <h3>Cero servidores externos para tus expedientes.</h3>
+        <p>La información de tus causas permanece exclusivamente en tu dispositivo Android, sin subir datos a la nube ni depender de conexión a internet.</p>
       </article>
 
-      <article class="step-card reveal">
-        <span class="step-num">PASO 03</span>
-        <h3>Ingresa tu llave y activa PRO</h3>
-        <p>Introduce la llave personal que recibirás por WhatsApp y desbloquea la Licencia PRO al instante, sin necesidad de conexión posterior.</p>
+      <article class="firma-card reveal">
+        <span class="firma-num">03 / RIGOR EJECUTIVO</span>
+        <h3>Claridad normativa y velocidad operativa.</h3>
+        <p>Interfaces limpias pensadas para verificar expedientes, consultar legislación vigente y preparar actas formales en cuestión de segundos.</p>
       </article>
-    </div>
-
-    <div class="dl-actions reveal">
-      <button type="button" class="btn btn-gold" style="padding:15px 30px; font-size:0.96rem;" onclick="descargarAPK()">⬇️ Descargar APK Oficial</button>
-      <button type="button" class="btn btn-outline-dark" style="padding:15px 28px; font-size:0.96rem;" onclick="solicitarProWA()">🟢 Solicitar Licencia por WhatsApp</button>
     </div>
   </div>
 </section>
 
-<!-- 8. FOOTER SOBRIO -->
+<!-- 7. FOOTER (OBSIDIANA PROFUNDA) -->
 <footer>
   <div class="container">
     <div class="footer-lockup">
@@ -1953,7 +1996,7 @@
       </div>
     </div>
 
-    <div class="footer-credit">© 2026 NARVAIZA — MÁXIMA INSTANCIA • Creado por Aitor A Narvaiza G</div>
+    <div class="footer-credit">© 2026 NARVAIZA — MÁXIMA INSTANCIA • Creado por Aitor A. Narvaiza G.</div>
     <p class="footer-legal">
       Dosimetría Penal VE es una herramienta técnica auxiliar de carácter estrictamente referencial y en ningún caso sustituye el análisis jurídico ni el criterio soberano del profesional del Derecho.
     </p>
@@ -1961,7 +2004,7 @@
   </div>
 </footer>
 
-<!-- MODAL ELEGANTE CUANDO apkUrl === "#" -->
+<!-- MODAL DE DESCARGA (SE MUESTRA SOLO SI apkUrl === "#") -->
 <div class="modal-bg" id="modalApk" onclick="if(event.target===this) cerrarModal()">
   <div class="modal-card">
     <div class="modal-top">
@@ -1969,7 +2012,7 @@
       <button type="button" class="modal-close" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
     </div>
     <p style="font-size:0.88rem; color:var(--charcoal); margin-bottom:18px; line-height:1.6;">
-      El enlace de descarga directa se está preparando en este momento. Puedes solicitar el archivo instalador oficial <strong>DosimetriaPenalVE.apk</strong> (<span id="lblModalVer">v2.0 Android</span>) directamente por WhatsApp y recibirlo al instante.
+      El enlace de descarga directa se está preparando en este momento. Puedes solicitar el instalador oficial <strong>dosimetria-penal-ve.apk</strong> (<span id="lblModalVer">v2.0 Android</span>) directamente por WhatsApp.
     </p>
     <div style="display:flex; flex-direction:column; gap:10px;">
       <button type="button" class="btn btn-wa" style="width:100%;" onclick="solicitarApkWA()">🟢 Solicitar APK por WhatsApp</button>
@@ -1982,14 +2025,17 @@
 // === CONFIGURACIÓN CENTRALIZADA ===
 const SITE_CONFIG = {
   whatsapp: "584125741050",
-  apkUrl: "#",
   version: "v2.0 Android",
-  precioMensual: "$6",
-  precioTrimestral: "$15",
-  precioAnual: "$25"
+  apkUrl: "./dosimetria-penal-ve.apk",
+  planes: {
+    MENSUAL:    { precio: "$6",  periodo: "30 días",  nota: "Acceso completo por 30 días • Ideal para causas puntuales" },
+    TRIMESTRAL: { precio: "$15", periodo: "3 meses",  nota: "Equivale a $5/mes • Renovación trimestral" },
+    ANUAL:      { precio: "$25", periodo: "12 meses", nota: "Equivale a $2,08/mes • Mejor valor para uso continuo" }
+  }
 };
 
 let planActual = "ANUAL";
+let toastTimer = null;
 
 function toggleDrawer() {
   const drawer = document.getElementById("mobileDrawer");
@@ -2009,12 +2055,18 @@ function selectPhoneTab(idx, btn) {
   if (target) target.classList.add("active");
 }
 
-const simEstado = { agrav: true, cont: false, adm: false };
+// Vista previa interactiva de pestaña Individual (Robo Agravado — Art. 458 CP)
+const simEstado = { aten: false, agrav: true, cont: false, adm: false };
 
 function toggleSimCond(clave) {
   simEstado[clave] = !simEstado[clave];
-  const mapBtn = { agrav: "tglAgrav", cont: "tglCont", adm: "tglAdm" };
-  const mapTxt = { agrav: "Agravantes específicas", cont: "Delito continuado", adm: "Admisión de hechos" };
+  const mapBtn = { aten: "tglAten", agrav: "tglAgrav", cont: "tglCont", adm: "tglAdm" };
+  const mapTxt = {
+    aten: "Atenuante Art. 74 CP",
+    agrav: "Agravante Específica",
+    cont: "Delito Continuado Art. 99 CP",
+    adm: "Admisión Art. 375 COPP"
+  };
   const btn = document.getElementById(mapBtn[clave]);
   if (btn) {
     btn.classList.toggle("active", simEstado[clave]);
@@ -2024,36 +2076,26 @@ function toggleSimCond(clave) {
   const resVal = document.getElementById("simResVal");
   const resNote = document.getElementById("simResNote");
   const resBox = document.getElementById("simResultBox");
-  const { agrav, cont, adm } = simEstado;
 
-  let textoPena = "15 años de Prisión";
-  let nota = "Pena base del delito seleccionado";
+  // Valores ilustrativos coherentes sin exponer mecánicas de cálculo
+  let anios = 13.5;
+  if (simEstado.aten) anios -= 2.5;
+  if (simEstado.agrav) anios += 4.5;
+  if (simEstado.cont) anios += 2.5;
+  if (simEstado.adm) anios = Math.max(6, anios - 5);
 
-  if (agrav && cont && adm) {
-    textoPena = "15 años, 6 meses de Prisión";
-    nota = "Con agravantes, continuidad y admisión";
-  } else if (agrav && cont) {
-    textoPena = "23 años, 4 meses de Prisión";
-    nota = "Con agravantes específicas y continuidad";
-  } else if (agrav && adm) {
-    textoPena = "13 años, 4 meses de Prisión";
-    nota = "Con agravantes específicas y admisión";
-  } else if (cont && adm) {
-    textoPena = "11 años, 8 meses de Prisión";
-    nota = "Con delito continuado y admisión";
-  } else if (agrav) {
-    textoPena = "20 años de Prisión";
-    nota = "Con agravantes específicas activas";
-  } else if (cont) {
-    textoPena = "17 años, 6 meses de Prisión";
-    nota = "Con delito continuado activo";
-  } else if (adm) {
-    textoPena = "10 años de Prisión";
-    nota = "Con admisión de hechos aplicada";
-  }
+  const ent = Math.floor(anios);
+  const meses = Math.round((anios - ent) * 12);
+  const txtPena = meses > 0 ? `${ent} años, ${meses} meses de Prisión` : `${ent} años de Prisión`;
 
-  if (resVal) resVal.textContent = textoPena;
-  if (resNote) resNote.textContent = nota;
+  const activas = [];
+  if (simEstado.aten) activas.push("atenuante");
+  if (simEstado.agrav) activas.push("agravante");
+  if (simEstado.cont) activas.push("continuidad");
+  if (simEstado.adm) activas.push("admisión");
+
+  if (resVal) resVal.textContent = txtPena;
+  if (resNote) resNote.textContent = activas.length ? `Escenario con ${activas.join(", ")}` : "Escenario base del tipo penal";
   if (resBox) {
     resBox.classList.remove("pulse");
     void resBox.offsetWidth;
@@ -2061,61 +2103,95 @@ function toggleSimCond(clave) {
   }
 }
 
+// Selector de 2 causas reales en pestaña Concurso
+const CONCURSO_CASOS = [
+  {
+    pills: ["#1 Robo Agravado (Art. 458 CP)", "#2 Porte Ilícito de Arma de Fuego"],
+    sub: "Expediente con pluralidad de tipos penales",
+    val: "16 años, 6 meses de Prisión",
+    note: "Resultado consolidado para el expediente"
+  },
+  {
+    pills: ["#1 Violencia Física Agravada", "#2 Amenaza con Arma (LOSDMVLV)"],
+    sub: "Causa especial con delitos concurrentes",
+    val: "6 años, 6 meses de Prisión",
+    note: "Resultado consolidado para el expediente"
+  }
+];
+
+function selectConcursoCase(idx) {
+  const c = CONCURSO_CASOS[idx] || CONCURSO_CASOS[0];
+  document.getElementById("btnCaso0")?.classList.toggle("active", idx === 0);
+  document.getElementById("btnCaso1")?.classList.toggle("active", idx === 1);
+  const pillsEl = document.getElementById("concPills");
+  if (pillsEl) pillsEl.innerHTML = c.pills.map(p => `<span class="app-cpill">${p}</span>`).join("");
+  const subEl = document.getElementById("concSub");
+  if (subEl) subEl.textContent = c.sub;
+  const valEl = document.getElementById("concResVal");
+  if (valEl) valEl.textContent = c.val;
+  const noteEl = document.getElementById("concResNote");
+  if (noteEl) noteEl.textContent = c.note;
+  const box = document.getElementById("concResultBox");
+  if (box) {
+    box.classList.remove("pulse");
+    void box.offsetWidth;
+    box.classList.add("pulse");
+  }
+}
+
+function showPhoneToast(msg) {
+  const el = document.getElementById("phoneToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+// Selector de 3 planes PRO (Opción B: $6 / $15 / $25)
 function setPlan(tipo) {
   planActual = tipo;
-  const btnM = document.getElementById("btnMensual");
-  const btnT = document.getElementById("btnTrimestral");
-  const btnA = document.getElementById("btnAnual");
+  const plan = SITE_CONFIG.planes[tipo] || SITE_CONFIG.planes.ANUAL;
+  document.getElementById("btnMensual")?.classList.toggle("active", tipo === "MENSUAL");
+  document.getElementById("btnTrimestral")?.classList.toggle("active", tipo === "TRIMESTRAL");
+  document.getElementById("btnAnual")?.classList.toggle("active", tipo === "ANUAL");
+
   const lbl = document.getElementById("lblPrecioPro");
   const note = document.getElementById("lblPlanNote");
   const cta = document.getElementById("btnCtaPro");
+  const nombrePlan = tipo === "MENSUAL" ? "Mensual" : (tipo === "TRIMESTRAL" ? "Trimestral" : "Anual");
 
-  if (btnM) btnM.classList.toggle("active", tipo === "MENSUAL");
-  if (btnT) btnT.classList.toggle("active", tipo === "TRIMESTRAL");
-  if (btnA) btnA.classList.toggle("active", tipo === "ANUAL");
-
-  if (tipo === "MENSUAL") {
-    if (lbl) lbl.innerHTML = `${SITE_CONFIG.precioMensual} <span class="plan-period">/ mes</span>`;
-    if (note) note.textContent = "Acceso completo por 30 días • Ideal para causas puntuales";
-    if (cta) cta.textContent = `👑 Solicitar Licencia PRO Mensual (${SITE_CONFIG.precioMensual})`;
-  } else if (tipo === "TRIMESTRAL") {
-    if (lbl) lbl.innerHTML = `${SITE_CONFIG.precioTrimestral} <span class="plan-period">/ 3 meses</span>`;
-    if (note) note.textContent = "Equivale a $5/mes • Ahorras 17%";
-    if (cta) cta.textContent = `👑 Solicitar Licencia PRO Trimestral (${SITE_CONFIG.precioTrimestral})`;
-  } else {
-    if (lbl) lbl.innerHTML = `${SITE_CONFIG.precioAnual} <span class="plan-period">/ año</span>`;
-    if (note) note.textContent = "Equivale a $2,08/mes • Ahorras 65% frente al plan mensual";
-    if (cta) cta.textContent = `👑 Solicitar Licencia PRO Anual (${SITE_CONFIG.precioAnual})`;
-  }
+  if (lbl) lbl.innerHTML = `${plan.precio} <span class="plan-period">/ ${plan.periodo}</span>`;
+  if (note) note.textContent = plan.nota;
+  if (cta) cta.textContent = `👑 Solicitar Licencia PRO ${nombrePlan} (${plan.precio})`;
 }
 
 function descargarAPK() {
   if (SITE_CONFIG.apkUrl && SITE_CONFIG.apkUrl !== "#") {
-    window.open(SITE_CONFIG.apkUrl, "_blank", "noopener");
+    const link = document.createElement("a");
+    link.href = SITE_CONFIG.apkUrl;
+    link.setAttribute("download", "");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
   } else {
-    const modal = document.getElementById("modalApk");
-    if (modal) modal.classList.add("open");
+    document.getElementById("modalApk")?.classList.add("open");
   }
 }
 
 function cerrarModal() {
-  const modal = document.getElementById("modalApk");
-  if (modal) modal.classList.remove("open");
+  document.getElementById("modalApk")?.classList.remove("open");
 }
 
 function solicitarApkWA() {
   cerrarModal();
-  abrirWA(`Hola, deseo recibir el archivo instalador oficial (.APK) de Dosimetría Penal VE (${SITE_CONFIG.version}) de NARVAIZA — Máxima Instancia.`);
+  abrirWA(`Hola, deseo recibir el instalador oficial (.APK) de Dosimetría Penal VE (${SITE_CONFIG.version}) de NARVAIZA — Máxima Instancia.`);
 }
 
 function solicitarProWA() {
-  const mapaPlanes = {
-    MENSUAL: `Licencia Mensual (${SITE_CONFIG.precioMensual})`,
-    TRIMESTRAL: `Licencia Trimestral (${SITE_CONFIG.precioTrimestral})`,
-    ANUAL: `Licencia Anual (${SITE_CONFIG.precioAnual})`
-  };
-  const detalle = mapaPlanes[planActual] || mapaPlanes.ANUAL;
-  abrirWA(`Hola, deseo adquirir la Licencia PRO de Dosimetría Penal VE (NARVAIZA — Máxima Instancia) en modalidad ${detalle}. Medios de pago: Pago Móvil (Bs), Transferencia Bancaria o Binance Pay (USDT).`);
+  const plan = SITE_CONFIG.planes[planActual] || SITE_CONFIG.planes.ANUAL;
+  const nombrePlan = planActual === "MENSUAL" ? "Mensual" : (planActual === "TRIMESTRAL" ? "Trimestral" : "Anual");
+  abrirWA(`Hola, deseo adquirir la Licencia PRO de Dosimetría Penal VE (NARVAIZA — Máxima Instancia) en modalidad ${nombrePlan} (${plan.precio} — ${plan.periodo}). Medios de pago: Pago Móvil (Bs), Transferencia Bancaria o Binance Pay (USDT).`);
 }
 
 function contactoWA() {
@@ -2124,11 +2200,12 @@ function contactoWA() {
 
 // === INICIALIZACIÓN ===
 (function init() {
-  const verIds = ["lblHeroVer", "lblStepVer", "lblModalVer"];
-  verIds.forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = SITE_CONFIG.version;
-  });
+  const verHero = document.getElementById("lblHeroBtnVer");
+  if (verHero) verHero.textContent = SITE_CONFIG.version;
+  const verMast = document.getElementById("lblMastheadVer");
+  if (verMast) verMast.textContent = `Versión ${SITE_CONFIG.version}`;
+  const verModal = document.getElementById("lblModalVer");
+  if (verModal) verModal.textContent = SITE_CONFIG.version;
 
   setPlan("ANUAL");
 
